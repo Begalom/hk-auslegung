@@ -88,8 +88,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 <details class="rule"><summary>Как самому выбрать тип и высоту</summary><div><p><b>Flachheizkörper:</b> 1) Минимум на 1 метр = нужные ватты ÷ место по ширине. 2) В таблице 457.1, в столбце своей температуры и только для высот, которые влезают, найди самое маленькое число не меньше этого минимума. 3) В какой строке и таблице оно стоит, такой у тебя тип и такая высота.</p><p><b>Батарея из секций:</b> 1) Сколько секций влезает = место ÷ ширина секции, округлить вниз. 2) Минимум на секцию = ватты ÷ число секций. 3) В таблице (458.1 Röhren, 460.1 Guss) найди самое маленькое число не меньше минимума, только подходящая глубина и высота. Ширина секции: Röhren 45 мм, Stahl 50 мм, Guss 60 мм. Запомни: сколько влезает — вниз, сколько нужно — вверх.</p></div></details><div class="card" id="card"></div>
 </section>
 <section id="vv" hidden>
+<div class="pills" id="lang"><button aria-pressed="true" data-src="video/hk-erklaerung.mp4?v=2">Русский</button><button aria-pressed="false" data-src="video/hk-erklaerung-de.mp4?v=1">Deutsch</button></div>
 <video id="vid" controls playsinline preload="metadata" src="video/hk-erklaerung.mp4?v=2" style="width:100%;border-radius:12px;background:#000;display:block"></video>
-<p style="margin:10px 0 0">Посмотри мультик целиком, потом реши задачи 1 и 5 сам во вкладке «Задачи».</p>
+<p style="margin:10px 0 0">Посмотри мультик целиком, лучше сначала по-русски, потом по-немецки: на экзамене слова будут немецкие. Потом реши задачи 1 и 5 сам во вкладке «Задачи».</p>
 </section>
 <section id="vk" hidden>
 <div class="fcnt" id="fcnt"></div>
@@ -261,6 +262,7 @@ if(b.id==='again')return start(ti);
 if(b.id==='tab-t')return view('t');
 if(b.id==='tab-k')return view('k');
 if(b.id==='tab-v')return view('v');
+if(b.parentNode&&b.parentNode.id==='lang'){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b));const vd=$('vid');vd.pause();vd.src=b.dataset.src;vd.load();return}
 if(b.id==='ks'){showA=true;return card()}
 if(b.id==='kn')return nextCard(false);
 if(b.id==='kr')return nextCard(true);
