@@ -51,7 +51,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);min-height:44px}
 .chk input{width:22px;height:22px;min-height:0}
 .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.kinds button{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-left:1px solid var(--line)}
+.kinds button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 10px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-left:1px solid var(--line)}
 .kinds button:first-child{border-left:0}
 .kinds button[aria-pressed=true]{background:var(--blue);color:#fff}
 .fig{position:relative;min-height:320px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--wall)}
@@ -72,7 +72,7 @@ svg text{font:600 13px "Source Sans 3",system-ui,sans-serif;fill:var(--ink);pain
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-thead th{background:var(--yel);color:#15181d;font-weight:700;font-size:14px}
+thead th{background:var(--yel);color:#15181d;font-weight:700;font-size:14px;padding:8px 10px}
 tbody tr.pick{cursor:pointer}
 tbody tr.pick:hover{background:var(--ysoft)}
 tbody tr.on{background:var(--ysoft);font-weight:700}
