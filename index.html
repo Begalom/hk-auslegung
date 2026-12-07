@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Heizkörper auslegen</title>
+<meta name="claude:search" content="Lernseite zur Heizkörperauslegung nach Norm-Heizlast für die SHK-Berufsschule. Ein Rechner zeichnet Fenster, Brüstung und den gewählten Heizkörper maßstäblich und schreibt den Lösungsweg; dazu Rezept, Musterlösungen, abgeschriebene Tabellen 457.1, 458.1, 459.2 und 459.4, Übungsaufgaben mit Lösungen und Begriffe zum Abfragen. Gestaltet wie eine Seite aus einem Tabellenbuch mit blauem Band, gelben Tabellenköpfen und roten Tabellennummern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study page, calm and exact, exam tomorrow
+   IDEA a page of the SHK Tabellenbuch: blue band, yellow table heads, red table numbers
+   PICTURE wall elevation: window, BRH, dashed Grenzmaß box, chosen HK drawn to scale
+   COLOUR white or night ink, book blue dominant, table yellow support, red accent for numbers
+   TYPE Source Sans 3 for all, 700 for titles
+   LAYOUT laptop: inputs left, drawing + result right; phone: title, drawing, result, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d131b);--ink:light-dark(#15181d,#e7ecf3);--mut:light-dark(#5a6573,#9ba7b6);--blue:light-dark(#1b5cb0,#5f9ff5);--band:light-dark(#1b5cb0,#10335f);--yel:#ffe15a;--ysoft:light-dark(#fff7c9,#29260f);--red:light-dark(#d1232b,#ff7373);--line:light-dark(#d8dde4,#283240);--panel:light-dark(#f3f6fa,#141c27);--ok:light-dark(#17803d,#5bd486);--bad:light-dark(#b42318,#ff8a80);--wall:light-dark(#eef2f6,#18212d);--sky1:light-dark(#bcdcff,#23476f);--sky2:light-dark(#eef6ff,#152a45)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+header.band{background:var(--band);color:#fff;padding-bottom:22px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:66ch;color:#dce8ff}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px}
+nav a{color:#fff;text-decoration:none;border-bottom:2px solid var(--yel);padding:6px 0;font-weight:600}
+nav a:hover{color:var(--yel)}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.no{color:var(--red);font-weight:700}
+h3{font-size:19px;line-height:1.25;margin:0 0 10px}
+p{margin:0 0 12px}
+.lead{max-width:70ch;color:var(--mut);margin-bottom:20px}
+.small{font-size:14px;color:var(--mut)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:18px}
+.alt .panel{background:var(--bg)}
+.calc{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"out" "inp"}
+.inputs{grid-area:inp;display:grid;gap:12px;align-content:start}
+.out{grid-area:out;display:grid;gap:12px;align-content:start}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"inp out"}}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,tr:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.u{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:400}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.kinds button{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-left:1px solid var(--line)}
+.kinds button:first-child{border-left:0}
+.kinds button[aria-pressed=true]{background:var(--blue);color:#fff}
+.fig{position:relative;min-height:320px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--wall)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px "Source Sans 3",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--wall);stroke-width:4px}
+.res{background:var(--ysoft);border-radius:10px;padding:14px 16px}
+.rname{font-size:clamp(26px,3.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.rkind{font-weight:600;color:var(--mut);font-size:15px}
+.rchk{margin-top:6px;font-size:15px}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.two{display:grid;gap:20px;margin-top:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px}
+.steps li::marker{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.tall{max-height:440px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--yel);color:#15181d;font-weight:700;font-size:14px}
+tbody tr.pick{cursor:pointer}
+tbody tr.pick:hover{background:var(--ysoft)}
+tbody tr.on{background:var(--ysoft);font-weight:700}
+tbody tr.no td{color:var(--mut)}
+td.why{color:var(--bad);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+.recipe{display:grid;gap:12px;counter-reset:s}
+.st{display:grid;gap:8px 20px;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:12px}
+@media(min-width:760px){.st{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.st h3{display:flex;gap:10px;margin-bottom:4px}
+.st h3::before{counter-increment:s;content:counter(s);color:var(--red)}
+.fx{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:15px}
+.cols{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sol{display:grid;gap:6px;font-size:15.5px}
+.sol p{margin:0}
+.sol b{white-space:nowrap}
+.tag{display:inline-block;background:var(--yel);color:#15181d;font-weight:700;border-radius:4px;padding:2px 8px;font-size:14px}
+.mini{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15.5em,1fr))}
+.mini table{font-size:14px}
+.mini caption{text-align:left;font-weight:700;padding-bottom:4px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+details>div{padding:0 16px 14px}
+.task{display:grid;gap:10px;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+.task+.task{margin-top:12px}
+.thead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start}
+.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.btn:hover{background:var(--blue);color:#fff}
+.task details{border-radius:8px}
+.terms{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.terms details+details{margin-top:0}
+.de{font-weight:600}
+.ru{color:var(--mut);font-size:15px;margin-top:6px}
+.traps{background:var(--ysoft);border-radius:10px;padding:18px 18px 8px}
+.traps li{margin-bottom:8px}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 8px}.g2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.rname{transition:color .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Heizkörper auslegen</h1>
+<p>Подготовка к экзамену: подобрать HK по Norm-Heizlast, окну и BRH, посчитать по таблицам Tabellenbuch (12. Auflage) и обосновать выбор. Объяснения по-русски, всё, что пишешь на экзамене, по-немецки.</p>
+<nav class="scroll" aria-label="Abschnitte"><a href="#rezept">Rezept</a><a href="#muster">Musterlösungen</a><a href="#rechner">Rechner</a><a href="#tabellen">Tabellen</a><a href="#uebungen">Übungen</a><a href="#begriffe">Begriffe</a><a href="#fallen">Fallen</a></nav>
+</div></header>
+
+<section class="band" id="rezept"><div class="in">
+<h2><span class="no">1</span> Das Rezept: 7 Schritte</h2>
+<p class="lead">Учитель решает всегда в этом порядке. Слева что делать, справа как это записать в работе.</p>
+<h3>Was bedeuten die Zeichen?</h3>
+<div class="scroll" style="margin-bottom:22px"><table><thead><tr><th>Zeichen</th><th>Deutsch</th><th>По-русски</th></tr></thead><tbody>
+<tr><td>Q<sub>HL</sub></td><td>Norm-Heizlast</td><td>сколько тепла (ватт) комната теряет в мороз; батарея должна давать не меньше</td></tr>
+<tr><td>ϑ</td><td>Theta = Temperatur</td><td>греческая буква «тета», так обозначают температуру</td></tr>
+<tr><td>ϑ<sub>VL</sub></td><td>Vorlauftemperatur</td><td>горячая вода, которая идёт В батарею</td></tr>
+<tr><td>ϑ<sub>RL</sub></td><td>Rücklauftemperatur</td><td>вода, которая выходит ИЗ батареи обратно, уже остывшая</td></tr>
+<tr><td>ϑ<sub>i</sub></td><td>Innentemperatur</td><td>температура в комнате (обычно 20 °C)</td></tr>
+<tr><td>b<sub>F</sub></td><td>Fensterbreite</td><td>ширина окна</td></tr>
+<tr><td>BRH</td><td>Brüstungshöhe</td><td>от пола до низа окна (до подоконника)</td></tr>
+<tr><td>H</td><td>freie Höhe</td><td>свободная высота под помехой (Kabelkanal, подоконник)</td></tr>
+<tr><td>BL / BH / T</td><td>Baulänge / Bauhöhe / Bautiefe</td><td>длина / высота / глубина батареи</td></tr>
+<tr><td>q</td><td>Wärmeleistung pro Meter</td><td>сколько ватт даёт 1 метр батареи (из таблицы 457.1)</td></tr>
+<tr><td>n, Q<sub>Glied</sub></td><td>Gliederzahl, Leistung je Glied</td><td>число секций и ватт одной секции</td></tr>
+<tr><td>Q<sub>HK</sub></td><td>Wärmeleistung Heizkörper</td><td>сколько ватт даёт выбранная батарея</td></tr>
+</tbody></table></div>
+<div class="recipe">
+<div class="st"><div><h3>Rahmenbedingungen aufschreiben</h3><p>Выпиши всё, что дано: Norm-Heizlast, температуры подачи/обратки/комнаты, ширину окна, BRH. Если под окном мешает подоконник или Kabelkanal, нужна свободная высота H под ним, а не BRH. Ещё: макс. глубина, Nische или freistehend.</p></div>
+<div class="fx">geg.: Q<sub>HL</sub> = 1450 W; ϑ<sub>VL</sub> = 55 °C; ϑ<sub>RL</sub> = 45 °C; ϑ<sub>i</sub> = 20 °C; b<sub>F</sub> = 2,70 m; BRH = 1,10 m; H = 0,90 m</div></div>
+<div class="st"><div><h3>Grenzmaße festlegen</h3><p>С каждой стороны оставляем около 100 мм: слева и справа до края окна, снизу до пола, сверху до подоконника. Поэтому от ширины и высоты отнимаем 2 · 0,1 m.</p></div>
+<div class="fx">BL<sub>max</sub> = b<sub>F</sub> − 2 · 0,1 m = 2,70 m − 0,20 m = 2,50 m<br>BH<sub>max</sub> = H − 2 · 0,1 m = 0,90 m − 0,20 m = 0,70 m</div></div>
+<div class="st"><div><h3>Tabelle und Spalte wählen</h3><p>Вид HK задан в задании → нужная таблица. Температуры → нужный столбец. Важно, что стоит в таблице: ватт на метр или ватт на одну секцию (Glied).</p></div>
+<div class="fx">Flachheizkörper → <b>Tab. 457.1</b>, W pro Meter<br>Stahlröhrenradiator → <b>Tab. 458.1</b>, W pro Glied (Klammer = 55/45)<br>Stahlgliederradiator → <b>Tab. 459.4</b>, W pro Glied</div></div>
+<div class="st"><div><h3>Bauhöhe wählen</h3><p>Берём высоту из таблицы, которая не больше BH<sub>max</sub>. У Flachheizkörper в книге есть 300, 400, 500, 600 и 900 мм.</p></div>
+<div class="fx">BH<sub>max</sub> = 0,70 m → möglich: 300, 400, 500, 600 mm (900 zu hoch)</div></div>
+<div class="st"><div><h3>Rechnen</h3><p>Платтенный HK: длина = мощность ÷ ватт на метр, округляем вверх до 0,1 m. Секционный: число секций = мощность ÷ ватт на секцию, округляем всегда вверх; длина = число секций × длина секции.</p></div>
+<div class="fx">Platten: L<sub>erf</sub> = Q<sub>HL</sub> / q = 1450 W / 580 W/m = 2,50 m<br>Glieder: n = Q<sub>HL</sub> / Q<sub>Glied</sub>, aufrunden; L = n · Gliedlänge<br>Gliedlänge: Röhren 45 mm (Unterricht), Stahl 50 mm, Guss 60 mm</div></div>
+<div class="st"><div><h3>Prüfen</h3><p>Четыре проверки с галочками. Если что-то не влезает, бери другой тип (21 → 22 → 33) или другую высоту и считай заново.</p></div>
+<div class="fx">Q<sub>HK</sub> = 2,50 m · 580 W/m = 1450 W ≥ 1450 W ✓<br>BL 2,50 m ≤ 2,50 m ✓ · BH 0,50 m ≤ 0,70 m ✓ · Bautiefe ≤ max ✓</div></div>
+<div class="st"><div><h3>Auswahl und Begründung</h3><p>Запиши обозначение HK и 2–3 причины. Главная причина от учителя: HK должен быть как можно длиннее, чтобы перехватывать холодный воздух, который опускается от окна.</p></div>
+<div class="fx">Gewählt: <b>Flachheizkörper Typ 21 – 500 × 2500</b>. Er deckt die Norm-Heizlast (1450 W ≥ 1450 W), passt in die Grenzmaße und ist so lang wie möglich, damit der Kaltluftabfall am Fenster aufgefangen wird.</div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="muster"><div class="in">
+<h2><span class="no">2</span> Musterlösungen aus dem Unterricht</h2>
+<p class="lead">Оба примера из твоей тетради, пересчитаны и записаны так, как надо писать на экзамене. Кнопка загружает пример в Rechner ниже.</p>
+<div class="cols">
+<div class="panel sol">
+<div class="thead"><h3>Beispiel Lehrer: Plattenheizkörper 55/45</h3><button class="btn" type="button" data-load="lehrer">In den Rechner</button></div>
+<p><b>geg.:</b> ϑ<sub>VL</sub>/ϑ<sub>RL</sub>/ϑ<sub>i</sub> = 55/45/20 °C; b<sub>F</sub> = 2,70 m; BRH = 1,10 m; unter dem Fenster Kabelkanal, freie Höhe H = 0,90 m; Q<sub>HL</sub> = 1450 W</p>
+<p><span class="tag">1</span> Grenzmaße: BH = H − 2 · 0,1 m = 0,90 − 0,20 = <b>0,70 m</b>; BL = b<sub>F</sub> − 2 · 0,1 m = 2,70 − 0,20 = <b>2,50 m</b></p>
+<p><span class="tag">2</span> Auswahl nach Hersteller (Purmo Compact, Tabelle 55/45 °C, Raumtemperatur 20 °C): im Heft markiert Typ 21s 550 × 2300 und 21s 600 × 2300. Значение читаешь сразу для всего HK.</p>
+<p><span class="tag">3</span> Auswahl nach Tabellenbuch, Tab. 457.1, Spalte 55/45: Typ 21, Bauhöhe 500 mm → q = 580 W/m</p>
+<p><span class="tag">4</span> Prüfung: Q<sub>HK</sub> = 2,5 m · 580 W/m = <b>1450 W</b> ≥ 1450 W ✓</p>
+<p><span class="tag">5</span> Auswahl: <b>Typ 21 – 500 × 2500</b></p>
+<p class="small">Учитель приписал в скобках +10 % (1595 W). Если в задании будет сказано «mit 10 % Zuschlag», считай от 1595 W: Typ 21/500 тогда нужен 2,75 m, это больше 2,50 m ✗. Подходит Typ 21/600: 1595 / 666 = 2,39 → 2,4 m → 1598 W ✓.</p>
+</div>
+<div class="panel sol">
+<div class="thead"><h3>Arbeitsblatt bs13: 1100 W, 75/65</h3><button class="btn" type="button" data-load="blatt">In den Rechner</button></div>
+<p><b>geg.:</b> Q<sub>HL</sub> = 1100 W; 75/65/20 °C (Normbedingungen, also Q<sub>HL</sub> = Q<sub>N</sub>); Fenster 1,26 m × 1,01 m; BRH = 1,00 m; Bautiefe max. 120 mm</p>
+<p><span class="tag">1</span> Grenzmaße: b<sub>HK</sub> = 1,26 − 0,20 = <b>1,06 m</b>; h<sub>HK</sub> = 1,00 − 0,20 = <b>0,80 m</b></p>
+<p><span class="tag">a</span> Stahlröhrenradiator (Tab. 458.1), Tiefe ≤ 120 → 2-säulig (65) oder 3-säulig (105).<br>2-säulig, H 750: 57 W/Glied → n = 1100 / 57 = 19,3 → <b>20 Glieder</b>; L = 20 · 45 = 900 mm ✓; Q = 1140 W → <b>20 – 750 × 65</b><br>3-säulig (из тетради): n<sub>max</sub> = 1060 / 45 = 23 Glieder; H 350: 23 · 38 = 874 W ✗; H 450: 23 · 48 = 1104 W ✓ → <b>23 – 450 × 105</b></p>
+<p><span class="tag">b</span> Plattenheizkörper (Tab. 457.1, 75/65), Bauhöhe max. 600 (900 zu hoch).<br>Typ 11/600: 968 W/m → 1,14 m → 1,2 m &gt; 1,06 m <span class="bad">✗ passt nicht</span><br>Typ 21/600: 1302 W/m → 0,85 m → 0,9 m ✓ → 1172 W → <b>Typ 21 – 600 × 900</b><br>oder Typ 21/500: 1128 W/m → 1,0 m ✓ → 1128 W → <b>Typ 21 – 500 × 1000</b> (длиннее, лучше перехватывает холодный воздух)</p>
+<p><span class="tag">c</span> Guss-Gliederradiator: считается так же, как a), длина секции 60 mm. В тетради: <b>16 – 580 × 110</b>, L = 16 · 60 = 960 mm. Таблицы Guss на твоих фото нет, проверь по книге, что 16 · Q<sub>Glied</sub> ≥ 1100 W.</p>
+<p><span class="tag">d</span> Auswahl: z. B. Typ 21 – 500 × 1000: deckt 1100 W, passt in Grenzmaße und Tiefe, fast fensterbreit (Kaltluft), preiswert, schnell regelbar. Röhrenradiator wäre hygienischer und hat mehr Strahlung, ist aber teurer.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="rechner"><div class="in">
+<h2><span class="no">3</span> Rechner zum Selbstprüfen</h2>
+<p class="lead">Сначала реши сам на бумаге, потом введи те же данные и сравни. Рисунок, Lösungsweg и таблица вариантов пересчитываются сразу.</p>
+<div class="calc">
+<form class="panel inputs" id="f" autocomplete="off">
+<label for="preset">Aufgabe laden<select id="preset"><option value="lehrer">Beispiel Lehrer (1450 W, 55/45)</option><option value="blatt">Arbeitsblatt bs13 (1100 W, 75/65)</option><option value="u1">Übung 1</option><option value="u2">Übung 2</option><option value="u3">Übung 3</option><option value="u4">Übung 4</option><option value="u5">Übung 5</option><option value="eigen">Eigene Werte</option></select></label>
+<div class="kinds" role="group" aria-label="Heizkörperart"><button type="button" data-k="p" aria-pressed="true">Platten</button><button type="button" data-k="r" aria-pressed="false">Röhren</button><button type="button" data-k="s" aria-pressed="false">Stahlglieder</button></div>
+<div class="g2">
+<label for="q">Norm-Heizlast Q<sub>HL</sub><span class="u"><input id="q" inputmode="decimal" value="1450"> W</span></label>
+<label for="t">Temperaturen<select id="t"><option value="0">75/65/20 °C</option><option value="1">70/55/20 °C</option><option value="2" selected>55/45/20 °C</option></select></label>
+<label for="bf">Fensterbreite b<sub>F</sub><span class="u"><input id="bf" inputmode="decimal" value="2,70"> m</span></label>
+<label for="brh">Brüstungshöhe BRH<span class="u"><input id="brh" inputmode="decimal" value="1,10"> m</span></label>
+<label for="hf">Freie Höhe H unter Hindernis<span class="u"><input id="hf" inputmode="decimal" value="0,90" placeholder="leer = BRH"> m</span></label>
+<label for="tm">Max. Bautiefe<span class="u"><input id="tm" inputmode="decimal" value="" placeholder="egal"> mm</span></label>
+</div>
+<label class="chk" for="zu"><input type="checkbox" id="zu"> +10 % Zuschlag</label>
+<p class="small">Hindernis = Kabelkanal oder Fensterbank unter dem Fenster. Wenn nichts im Weg ist, Feld leer lassen.</p>
+</form>
+<div class="out">
+<div class="fig"><svg id="svg" role="img" aria-label="Wand mit Fenster, Grenzmaßen und gewähltem Heizkörper"></svg></div>
+<p class="small" style="margin:0">Rot gestrichelt: Grenzmaße (je 100 mm Abstand). Blau: gewählter Heizkörper, maßstäblich.</p>
+<div class="res" aria-live="polite"><div class="rkind" id="rkind"></div><div class="rname" id="rname"></div><div class="rchk" id="rchk"></div></div>
+</div>
+</div>
+<div class="two">
+<div class="panel"><h3>Lösungsweg (so aufschreiben)</h3><ol class="steps" id="steps"></ol></div>
+<div class="panel"><h3>Alle Möglichkeiten</h3><p class="small">Нажми на строку, и она станет выбранной. Серые строки не подходят, причина справа.</p><div class="scroll tall"><table id="opt" class="num"></table></div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="tabellen"><div class="in">
+<h2><span class="no">4</span> Tabellen lesen</h2>
+<p class="lead">Значения переписаны с твоих фото (Tabellenbuch, 12. Auflage, стр. 457–459). Если где-то цифра не совпадёт с книгой, верь книге.</p>
+<h3><span class="no">457.1</span> Flachheizkörper — Wärmeleistung in <u>W pro Meter</u> Baulänge, Raum 20 °C</h3>
+<p>Первая цифра типа означает число пластин, вторая число конвекционных рёбер (Konvektionsbleche). Найди таблицу своей Bauhöhe, строку типа и столбец температуры, это q в W/m. Потом L = Q / q.</p>
+<div class="mini" id="t457"></div>
+<p class="small" style="margin-top:10px">Bautiefe (ca., Herstellerangabe): Typ 10 ≈ 50, 11 ≈ 65, 21 ≈ 80, 22 ≈ 100, 33 ≈ 155 mm. Typ 33 часто не влезает при «max. 120 mm».</p>
+<div class="cols" style="margin-top:22px">
+<div>
+<h3><span class="no">458.1</span> Stahlröhrenradiatoren — W pro Glied</h3>
+<p>Значение без скобок для 75/65/20, в скобках для 55/45/20. Столбцы 70/55 тут нет. Число колонн (Säulen) задаёт глубину: 2 → 65, 3 → 105, 4 → 145, 5 → 185, 6 → 225 mm. Nabenabstand N = Bauhöhe − 70 mm, максимум 60 Glieder в блоке.</p>
+<details><summary>Ganze Tabelle 458.1 aufklappen</summary><div class="scroll"><table id="t458" class="num"></table></div></details>
+</div>
+<div>
+<h3><span class="no">459.4</span> Stahlgliederradiatoren (DIN 4703) — W pro Glied</h3>
+<p>Одна секция 50 mm. Bauhöhe = Nabenabstand + 100 mm.</p>
+<div class="scroll"><table id="t459" class="num"></table></div>
+</div>
+</div>
+<div class="cols" style="margin-top:22px">
+<div>
+<h3><span class="no">459.2</span> Strahlungsanteil</h3>
+<p>Чем больше доля излучения (Strahlung), тем комфортнее. В листе bs13 и в книге цифры разные, потому что источники разные, но порядок одинаковый: больше пластин и рёбер — меньше излучения.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Heizfläche</th><th>Arbeitsblatt</th><th>Tab. 459.2</th></tr></thead><tbody>
+<tr><td>Fußbodenheizung</td><td>95 %</td><td>–</td></tr>
+<tr><td>Wandheizung</td><td>90 %</td><td>–</td></tr>
+<tr><td>Flachheizkörper Typ 10</td><td>55 %</td><td>36 %</td></tr>
+<tr><td>Typ 11</td><td>32 %</td><td>24 %</td></tr>
+<tr><td>Typ 21</td><td>30 %</td><td>18 %</td></tr>
+<tr><td>Typ 22</td><td>25 %</td><td>13 %</td></tr>
+<tr><td>Typ 33</td><td>20 %</td><td>11 %</td></tr>
+<tr><td>Röhrenradiator 2-säulig</td><td>40 %</td><td>28 %</td></tr>
+<tr><td>Röhrenradiator 4-säulig</td><td>25 %</td><td>16 %</td></tr>
+<tr><td>Gliederheizkörper Guss</td><td>35 %</td><td>28 %</td></tr>
+<tr><td>Gliederheizkörper Stahl</td><td>40 %</td><td>26 %</td></tr>
+<tr><td>Konvektor mit Verkleidung</td><td>5 %</td><td>0 %</td></tr>
+<tr><td>Unterflurkonvektor</td><td>&lt; 5 %</td><td>–</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>Herstellertabelle (Purmo Compact)</h3>
+<ol class="steps">
+<li>Выбери страницу с правильной Raumtemperatur: <b>20 °C</b> для обычной комнаты, 24 °C для ванной. Это разные страницы!</li>
+<li>Выбери блок с температурами: 70/55, 55/45 или 45/35 °C.</li>
+<li>Сверху группы столбцов = Bauhöhe BH (200 … 950), внутри группы тип: 10, 11, 21s, 22, 33. «21s» у Purmo означает Typ 21.</li>
+<li>Слева строки = Baulänge BL (400 … 3000 mm).</li>
+<li>Число в клетке = мощность <b>всего HK</b> в ваттах, а не на метр. Иди вниз по столбцу до первого значения ≥ Q<sub>HL</sub> и проверь, что BL ≤ BL<sub>max</sub>.</li>
+</ol>
+<p class="small">Учитель в примере выделил 21s 550 × 2300 и 21s 600 × 2300 (55/45, 20 °C).</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="uebungen"><div class="in">
+<h2><span class="no">5</span> Übungsaufgaben</h2>
+<p class="lead">Реши на бумаге по рецепту, потом открой Lösung. Кнопка загрузит задачу в Rechner. Всё считается по таблицам из книги, как на экзамене.</p>
+<div id="tasks"></div>
+</div></section>
+
+<section class="band alt" id="begriffe"><div class="in">
+<h2><span class="no">6</span> Begriffe zum Abfragen</h2>
+<p class="lead">Прочитай вопрос, ответь вслух по-немецки, потом открой ответ. Немецкий текст можно почти дословно писать в работе.</p>
+<div class="terms" id="terms"></div>
+</div></section>
+
+<section class="band" id="fallen"><div class="in">
+<h2><span class="no">7</span> Typische Fehler</h2>
+<ul class="traps">
+<li><b>W/m против W на весь HK.</b> Tab. 457.1 даёт ватт на метр → L = Q / q. Таблица производителя даёт ватт на весь HK → читаешь сразу.</li>
+<li><b>Секции всегда округлять вверх:</b> 19,3 → 20, даже если 19,1. Длину пластинчатого HK округлять вверх до 100 mm.</li>
+<li><b>Отнять дважды по 100 mm</b> (с двух сторон), и в метрах: 2 · 0,1 m = 0,2 m.</li>
+<li><b>Подоконник или Kabelkanal под окном:</b> BH<sub>max</sub> считать от свободной высоты H, а не от BRH.</li>
+<li><b>Правильный столбец температуры.</b> В 458.1 значение в скобках для 55/45. В таблице производителя проверь 20 °C или 24 °C.</li>
+<li><b>Bauhöhe ≠ Nabenabstand.</b> Röhren: N = H − 70 mm; Stahlglieder: H = N + 100 mm; Guss: H = N + 80 mm.</li>
+<li><b>Не забыть глубину,</b> если дана «max. Bautiefe» или ниша: Typ 33, 4-säulig и больше часто не влезают.</li>
+<li><b>Последняя проверка:</b> Q<sub>HK</sub> ≥ Q<sub>HL</sub>. Если меньше, HK не подходит, даже если влезает.</li>
+<li><b>Низкая температура (тепловой насос, 55/45):</b> тот же HK даёт примерно половину от 75/65 (Typ 21/600: 666 вместо 1302 W/m) → нужен больший HK.</li>
+</ul>
+</div></section>
+
+<footer class="band alt"><div class="in">Grundlage: deine Fotos aus Heft LF5/LFU2 (bs13) und Tabellenbuch SHK, Westermann, 12. Auflage, S. 457–459. Tabellen für Guss-Gliederradiatoren und die Purmo-Werte sind nicht abgeschrieben, sie stehen im Buch bzw. auf dem Herstellerblatt.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const TL=['75/65','70/55','55/45'];
+const PH=[300,400,500,600,900];
+const TYPES=[10,11,21,22,33];
+const PL={300:{10:[340,279,172],11:[578,468,300],21:[766,623,401],22:[980,792,504],33:[1422,1152,736]},
+400:{10:[442,357,226],11:[706,573,366],21:[950,769,491],22:[1222,985,625],33:[1766,1428,909]},
+500:{10:[540,438,280],11:[854,693,444],21:[1128,911,580],22:[1456,1175,748],33:[2094,1689,1072]},
+600:{10:[636,516,331],11:[968,807,516],21:[1302,1050,666],22:[1688,1362,864],33:[2410,1941,1228]},
+900:{10:[902,729,464],11:[1418,1146,730],21:[1820,1461,918],22:[2378,1914,1206],33:[3322,2672,1684]}};
+const PT={10:50,11:65,21:80,22:100,33:155};
+const RH=[190,260,300,350,400,450,500,550,600,750,900,1000,1100,1200,1500];
+const RO={2:{T:65,a:[15,20,24,28,31,35,39,42,46,57,67,74,81,88,109],b:[8,11,13,14,16,18,20,21,23,29,34,37,41,44,55]},
+3:{T:105,a:[20,28,33,38,43,48,53,58,63,78,92,102,111,120,147],b:[10,14,17,19,21,24,26,29,31,39,46,51,55,60,73]},
+4:{T:145,a:[27,36,43,49,56,62,69,75,81,100,117,129,141,152,186],b:[14,18,21,24,28,31,35,37,40,50,58,64,70,76,93]},
+5:{T:185,a:[32,45,53,61,69,77,85,93,100,123,144,158,172,186,225],b:[16,23,26,30,34,38,42,45,49,60,70,78,84,91,114]},
+6:{T:225,a:[39,53,62,72,81,90,99,108,117,143,168,185,201,217,264],b:[20,26,30,35,39,43,48,52,56,69,81,90,97,106,129]}};
+const SG=[{H:300,N:200,T:250,q:[62,49,31]},{H:450,N:350,T:160,q:[59,47,30]},{H:450,N:350,T:220,q:[76,61,39]},{H:600,N:500,T:110,q:[54,44,28]},{H:600,N:500,T:160,q:[73,59,38]},{H:600,N:500,T:220,q:[97,77,49]},{H:1000,N:900,T:110,q:[86,69,44]},{H:1000,N:900,T:160,q:[115,92,58]},{H:1000,N:900,T:220,q:[150,120,76]}];
+
+const PRE={
+lehrer:{k:'p',q:1450,t:2,bf:2.7,brh:1.1,hf:0.9,tm:'',zu:false},
+blatt:{k:'p',q:1100,t:0,bf:1.26,brh:1.0,hf:'',tm:120,zu:false},
+u1:{k:'p',q:1200,t:1,bf:1.5,brh:0.9,hf:'',tm:'',zu:false},
+u2:{k:'p',q:900,t:2,bf:1.2,brh:0.85,hf:'',tm:'',zu:false},
+u3:{k:'r',q:800,t:0,bf:1.0,brh:0.8,hf:'',tm:110,zu:false},
+u4:{k:'s',q:1000,t:0,bf:1.4,brh:0.8,hf:'',tm:170,zu:false},
+u5:{k:'p',q:1300,t:1,bf:2.0,brh:0.95,hf:0.75,tm:'',zu:false}};
+
+const TASKS=[
+{id:'u1',t:'Übung 1 · Flachheizkörper, 70/55',a:'Q<sub>HL</sub> = 1200 W; 70/55/20 °C; Fensterbreite 1,50 m; BRH = 0,90 m. Wählen Sie einen Flachheizkörper nach Tab. 457.1.',
+s:['Grenzmaße: BL<sub>max</sub> = 1,50 − 0,20 = 1,30 m; BH<sub>max</sub> = 0,90 − 0,20 = 0,70 m → Bauhöhe bis 600 mm','Typ 11/600: 807 W/m → 1200 / 807 = 1,49 m → 1,5 m &gt; 1,30 m ✗','Typ 21/600: 1050 W/m → 1200 / 1050 = 1,14 m → 1,2 m ✓ (Typ 21/500: 1,32 → 1,4 m ✗)','Q<sub>HK</sub> = 1,2 m · 1050 W/m = 1260 W ≥ 1200 W ✓','<b>Typ 21 – 600 × 1200</b>']},
+{id:'u2',t:'Übung 2 · Wärmepumpe, 55/45',a:'Wärmepumpe, 55/45/20 °C; Q<sub>HL</sub> = 900 W; Fensterbreite 1,20 m; BRH = 0,85 m. Flachheizkörper nach Tab. 457.1.',
+s:['BL<sub>max</sub> = 1,00 m; BH<sub>max</sub> = 0,65 m → Bauhöhe bis 600 mm','Typ 21/600: 666 W/m → 1,35 → 1,4 m ✗','Typ 22/600: 864 W/m → 1,04 → 1,1 m ✗ (bei 1,0 m nur 864 W &lt; 900 W)','Typ 33/400: 909 W/m → 0,99 → 1,0 m ✓ → 909 W ≥ 900 W ✓ (или 33/600: 0,8 m → 982 W)','<b>Typ 33 – 400 × 1000</b>. При низкой температуре нужен «толстый» HK; глубина Typ 33 около 155 mm, проверь нишу.']},
+{id:'u3',t:'Übung 3 · Stahlröhrenradiator, Tiefe max. 110 mm',a:'Q<sub>HL</sub> = 800 W; 75/65/20 °C; Fensterbreite 1,00 m; BRH = 0,80 m; Bautiefe max. 110 mm. Stahlröhrenradiator nach Tab. 458.1, Gliedlänge 45 mm.',
+s:['BL<sub>max</sub> = 0,80 m = 800 mm; BH<sub>max</sub> = 0,60 m; Tiefe ≤ 110 → 2-säulig (65) oder 3-säulig (105)','2-säulig, H 600: 46 W → 800 / 46 = 17,4 → 18 Glieder → 18 · 45 = 810 mm &gt; 800 ✗ → passt nicht','3-säulig, H 600: 63 W → 12,7 → 13 Glieder → 585 mm ✓ → 819 W','3-säulig, H 450: 48 W → 16,7 → 17 Glieder → 765 mm ✓ → 816 W (длиннее, ближе к ширине окна)','<b>17 – 450 × 105</b> (или 13 – 600 × 105)']},
+{id:'u4',t:'Übung 4 · Stahlgliederradiator, Tiefe max. 170 mm',a:'Q<sub>HL</sub> = 1000 W; 75/65/20 °C; Fensterbreite 1,40 m; BRH = 0,80 m; Bautiefe max. 170 mm. Stahlgliederradiator nach Tab. 459.4, Gliedlänge 50 mm.',
+s:['BL<sub>max</sub> = 1,20 m; BH<sub>max</sub> = 0,60 m → H 450 oder 600; Tiefe 110 oder 160 (220/250 zu tief)','600 × 110: 54 W → 1000 / 54 = 18,5 → 19 Glieder → 950 mm ✓ → 1026 W','600 × 160: 73 W → 13,7 → 14 Glieder → 700 mm ✓ → 1022 W','<b>19 – 600 × 110</b> (длиннее и площе) или 14 – 600 × 160']},
+{id:'u5',t:'Übung 5 · Kabelkanal unter dem Fenster',a:'Q<sub>HL</sub> = 1300 W; 70/55/20 °C; Fensterbreite 2,00 m; BRH = 0,95 m; unter dem Fenster liegt ein Kabelkanal, freie Höhe darunter H = 0,75 m. Flachheizkörper.',
+s:['BL<sub>max</sub> = 1,80 m; BH<sub>max</sub> = H − 0,20 = 0,55 m (nicht BRH!) → Bauhöhe bis 500 mm','Typ 11/500: 693 W/m → 1,88 → 1,9 m ✗','Typ 21/500: 911 W/m → 1,43 → 1,5 m ✓ → 1366,5 W','Typ 21/400: 769 W/m → 1,69 → 1,7 m ✓ → 1307,3 W (длиннее)','<b>Typ 21 – 400 × 1700</b> (или 21 – 500 × 1500)']}];
+
+const TERMS=[
+['Was ist die Norm-Heizlast Q<sub>HL</sub>?','Die Wärmeleistung, die einem Raum bei Norm-Außentemperatur zugeführt werden muss, damit die Norm-Innentemperatur gehalten wird (DIN EN 12831).','Сколько ватт комната теряет в самый холодный расчётный день. Столько же должен отдавать HK.'],
+['Was ist die Norm-Wärmeleistung Q<sub>N</sub>?','Die Wärmeleistung eines Heizkörpers bei Normbedingungen 75/65/20 °C nach DIN EN 442.','Мощность из каталога при стандартных 75/65/20. При других температурах мощность другая.'],
+['Was bedeutet 75/65/20 °C?','Vorlauftemperatur 75 °C / Rücklauftemperatur 65 °C / Raumtemperatur 20 °C.','Подача / обратка / комната.'],
+['Was ist die Brüstungshöhe BRH?','Der Abstand vom Fußboden bis zur Unterkante des Fensters (Fensterbank).','Высота от пола до низа окна.'],
+['Bauhöhe, Baulänge, Bautiefe, Nabenabstand?','BH = Höhe des HK; BL = Länge; T = Tiefe; Nabenabstand N = Abstand der Anschlussmitten oben und unten.','Габариты HK; N — расстояние между центрами верхнего и нижнего подключения.'],
+['Wie legt man die Grenzmaße fest?','BL<sub>max</sub> = b<sub>F</sub> − 2 · 100 mm; BH<sub>max</sub> = BRH − 2 · 100 mm. An jeder Seite, oben und unten ca. 100 mm Abstand.','По 100 мм со всех сторон. При Kabelkanal/подоконнике берём свободную высоту H.'],
+['Warum steht der HK unter dem Fenster und ist möglichst lang?','Der Kaltluftabfall am Fenster wird aufgefangen: keine Zugluft, kein kalter Fußboden, weniger Kondensat an der Scheibe.','От окна вниз идёт холодный воздух, HK его греет. Поэтому длина почти как окно.'],
+['Welche Heizkörperarten gibt es (DIN EN 442)?','Gliederheizkörper (Radiatoren), Flachheizkörper, Sonderformen, Konvektoren. Für Vorlauf bis 120 °C, Druckstufe PN 6 oder PN 10.','Четыре группы, норма DIN EN 442.'],
+['Was bedeutet Typ 22 – 500 × 1500?','Flachheizkörper mit 2 Platten und 2 Konvektionsblechen, Bauhöhe 500 mm, Baulänge 1500 mm. Erste Ziffer = Platten, zweite = Konvektionsbleche.','Первая цифра — пластины, вторая — рёбра.'],
+['Was bedeutet 18 – 580 × 110 (Guss)?','Gussradiator mit 18 Gliedern, Bauhöhe 580 mm, Bautiefe 110 mm. Ein Glied ist 60 mm lang → Baulänge 18 · 60 = 1080 mm.','Число секций – высота × глубина. Стальная секция 50 мм, Röhren около 45 мм.'],
+['Was bedeutet 28 – 750 × 105 (Röhren)?','Stahlröhrenradiator mit 28 Gliedern, Bauhöhe 750 mm, Bautiefe 105 mm (3-Säuler).','Глубина показывает число колонн: 65 = 2, 105 = 3, 145 = 4.'],
+['Wie wird Wärme übertragen?','Durch Strahlung (Wärme geht direkt auf Menschen und Wände) und Konvektion (Luft wird erwärmt, steigt auf, Luftwalze). Gliederheizkörper: ca. 2/3 Konvektion, 1/3 Strahlung.','Излучение и конвекция. Секционные: 2/3 конвекция, 1/3 излучение.'],
+['Grundregel Strahlung?','Je höher der Anteil der Strahlungswärme, desto größer der Heizkomfort. Mit steigender Typzahl (10 → 33) sinkt der Strahlungsanteil.','Больше излучения — уютнее. Typ 10 лучший по излучению, Konvektor почти без него.'],
+['Was ist ein Konvektor?','Heizkörper aus Rohren mit Lamellen in einem Schacht; gibt Wärme fast nur durch Konvektion ab (Kaminwirkung). Vorteil: schnell regelbar, hohe Leistung. Nachteil: Staubaufwirbelung, kaum Strahlung.','Unterflurkonvektor в полу перед окном до пола; Gebläsekonvektor с вентилятором.'],
+['Wozu dient ein Strahlungsschirm?','Er wird hinter dem HK vor Glasflächen angebracht und verringert die Wärmestrahlung zum Fenster, also den Wärmeverlust nach außen.','Экран за HK перед стеклом.'],
+['Was ist ein Ventilheizkörper?','Ein Flachheizkörper mit werkseitig eingebautem Ventileinsatz; der Thermostatkopf wird per Adapter aufgesetzt. Spart Montagezeit, feinfühlige Regelung.','Клапан уже встроен на заводе.'],
+['Vor- und Nachteile Gussradiator?','Vorteile: langlebig, korrosionsbeständig, speichert Wärme, reparierbar (Glieder ergänzen). Nachteile: sehr schwer, träge regelbar, teuer, schwer zu reinigen. Einsatz: Altbau, Denkmalschutz, Treppenhäuser.','Чугун: живёт долго, но тяжёлый и медленный.'],
+['Heizkörper und Wärmepumpe?','Bei niedriger Vorlauftemperatur (z. B. 55/45 °C) gibt ein HK nur etwa die Hälfte der Leistung von 75/65 °C ab. Deshalb braucht man größere HK (Typ 22/33) oder Flächenheizung; Heizlast immer prüfen.','Низкая температура → HK должен быть больше.'],
+['Wann Stahlröhrenradiator?','Bei hohen hygienischen Ansprüchen (Krankenhaus, Kita, Seniorenheim): glatte Oberflächen, leicht zu reinigen; viele Bauhöhen (190–3000 mm) und Tiefen (2- bis 6-säulig), auch als Raumteiler.','Гигиена и любая высота.'],
+['Welche Auswahlkriterien gibt es?','Strahlungs- und Konvektionsanteil (Behaglichkeit), Regelbarkeit, Optik und Platz, Preis-Leistung, Montage und Gewicht, Qualität und Lebensdauer, Reinigung und Unfallgefahr, Eignung für Niedertemperatur.','Готовые аргументы для Begründung.']];
+
+const f=(x,d=2)=>x.toFixed(d).replace('.',',');
+const fw=x=>{const r=Math.round(x*10)/10;return Number.isInteger(r)?String(r):f(r,1)};
+const num=id=>{const v=parseFloat(String($(id).value).trim().replace(',','.'));return isFinite(v)?v:NaN};
+let kind='p',pick=null,last=null;
+
+function read(){
+const q=num('q'),bf=num('bf'),brh=num('brh'),hf=num('hf'),tm=num('tm');
+const obst=hf>0&&hf<brh;
+return {q,t:+$('t').value,bf,brh,free:obst?hf:brh,obst,tm:tm>0?tm:0,zu:$('zu').checked};
+}
+function cmp(a,b){for(let i=0;i<a.r.length;i++){if(a.r[i]!==b.r[i])return a.r[i]-b.r[i]}return 0}
+function cands(d){
+const Q=Math.round(d.q*(d.zu?1.1:1)),BL=Math.round((d.bf-0.2)*1000)/1000,BH=Math.round((d.free-0.2)*1000)/1000,out=[];let note='';
+if(kind==='p'){
+for(const h of PH){if(h/1000>BH+1e-9)continue;
+for(const ty of TYPES){const qm=PL[h][ty][d.t],Le=Q/qm,L=Math.max(0.4,Math.ceil(Le*10-1e-6)/10);
+const why=L>BL+1e-9?'zu lang':(d.tm&&PT[ty]>d.tm?'zu tief':'');
+out.push({k:'p',id:'p'+ty+'-'+h,ty,h,qm,Le,L,Q:L*qm,why,r:[TYPES.indexOf(ty),-L,L*qm]})}}
+}else if(kind==='r'){
+if(d.t===1)note='Tab. 458.1 hat keine Spalte 70/55 — nur 75/65 und in Klammern 55/45.';
+else for(const s of [2,3,4,5,6]){const ro=RO[s];
+RH.forEach((h,i)=>{if(h/1000>BH+1e-9)return;const qg=(d.t===0?ro.a:ro.b)[i],n=Math.ceil(Q/qg-1e-9),L=n*45/1000;
+const why=L>BL+1e-9?'zu lang':(d.tm&&ro.T>d.tm?'zu tief':'');
+out.push({k:'r',id:'r'+s+'-'+h,s,T:ro.T,h,qg,n,L,Q:n*qg,why,r:[s,-L,n*qg]})})}
+}else{
+for(const g of SG){if(g.H/1000>BH+1e-9)continue;const qg=g.q[d.t],n=Math.ceil(Q/qg-1e-9),L=n*0.05;
+const why=L>BL+1e-9?'zu lang':(d.tm&&g.T>d.tm?'zu tief':'');
+out.push({k:'s',id:'s'+g.H+'-'+g.T,h:g.H,T:g.T,qg,n,L,Q:n*qg,why,r:[0,-L,n*qg]})}
+}
+if(!note&&!out.length)note='Keine Bauhöhe aus der Tabelle passt unter BH<sub>max</sub>.';
+return {Q,BL,BH,out,note};
+}
+const nameOf=o=>o.k==='p'?`Typ ${o.ty} – ${o.h} × ${Math.round(o.L*1000)}`:`${o.n} – ${o.h} × ${o.T}`;
+const kindOf=o=>o.k==='p'?'Flachheizkörper':o.k==='r'?`Stahlröhrenradiator, ${o.s}-säulig`:'Stahlgliederradiator';
+
+function steps(d,c,o){
+const L=[];
+L.push(`Gegeben: Q<sub>HL</sub> = ${d.q} W${d.zu?` (+10 % → ${c.Q} W)`:''}; ϑ<sub>VL</sub>/ϑ<sub>RL</sub>/ϑ<sub>i</sub> = ${TL[d.t]}/20 °C; b<sub>F</sub> = ${f(d.bf)} m; BRH = ${f(d.brh)} m${d.obst?`; freie Höhe H = ${f(d.free)} m`:''}${d.tm?`; Bautiefe ≤ ${d.tm} mm`:''}`);
+L.push(`Grenzmaße: BL<sub>max</sub> = b<sub>F</sub> − 2 · 0,1 m = ${f(d.bf)} − 0,20 = <b>${f(c.BL)} m</b>; BH<sub>max</sub> = ${d.obst?'H':'BRH'} − 2 · 0,1 m = ${f(d.free)} − 0,20 = <b>${f(c.BH)} m</b>`);
+if(!o)return L;
+if(o.k==='p'){
+L.push(`Tab. 457.1, Spalte ${TL[d.t]}: Typ ${o.ty}, Bauhöhe ${o.h} mm → q = ${o.qm} W/m`);
+L.push(`L<sub>erf</sub> = Q / q = ${c.Q} W / ${o.qm} W/m = ${f(o.Le)} m → aufrunden: <b>L = ${f(o.L)} m</b> ≤ ${f(c.BL)} m ✓`);
+L.push(`Prüfung: Q<sub>HK</sub> = ${f(o.L)} m · ${o.qm} W/m = <b>${fw(o.Q)} W</b> ≥ ${c.Q} W ✓; BH ${f(o.h/1000)} m ≤ ${f(c.BH)} m ✓`);
+}else{
+const tab=o.k==='r'?`Tab. 458.1, ${o.s}-säulig (T = ${o.T} mm)`:`Tab. 459.4, Bautiefe ${o.T} mm`;
+const g=o.k==='r'?45:50;
+L.push(`${tab}, Bauhöhe ${o.h} mm, ${TL[d.t]}/20 °C${o.k==='r'&&d.t===2?' (Klammerwert)':''} → Q<sub>Glied</sub> = ${o.qg} W`);
+L.push(`n = Q / Q<sub>Glied</sub> = ${c.Q} W / ${o.qg} W = ${f(c.Q/o.qg,1)} → aufrunden: <b>n = ${o.n} Glieder</b>`);
+L.push(`L = n · ${g} mm = ${o.n} · ${g} mm = ${o.n*g} mm ≤ ${Math.round(c.BL*1000)} mm ✓; Q<sub>HK</sub> = ${o.n} · ${o.qg} W = <b>${o.Q} W</b> ≥ ${c.Q} W ✓`);
+}
+const long=o.L>=0.85*c.BL;
+L.push(`Auswahl: <b>${kindOf(o)} ${nameOf(o)}</b>. Deckt die Norm-Heizlast, passt in die Grenzmaße${d.tm?' und die Bautiefe':''}${long?', fast fensterbreit → Kaltluftabfall wird aufgefangen':''}.`);
+return L;
+}
+
+function table(c,fits,bad,sel){
+let h='';
+if(kind==='p')h='<thead><tr><th>Typ</th><th>BH mm</th><th>q W/m</th><th>L<sub>erf</sub> m</th><th>L m</th><th>Q<sub>HK</sub> W</th><th></th></tr></thead>';
+else if(kind==='r')h='<thead><tr><th>Säulen</th><th>BH mm</th><th>T mm</th><th>W/Glied</th><th>n</th><th>L mm</th><th>Q<sub>HK</sub> W</th><th></th></tr></thead>';
+else h='<thead><tr><th>BH mm</th><th>T mm</th><th>W/Glied</th><th>n</th><th>L mm</th><th>Q<sub>HK</sub> W</th><th></th></tr></thead>';
+const row=(o,ok)=>{const cls=ok?(o.id===sel?'pick on':'pick'):'no',at=ok?` tabindex="0" data-id="${o.id}"`:'';
+const end=ok?'<td class="ok">✓</td>':`<td class="why">${o.why}</td>`;
+if(o.k==='p')return `<tr class="${cls}"${at}><td>Typ ${o.ty}</td><td>${o.h}</td><td>${o.qm}</td><td>${f(o.Le)}</td><td>${f(o.L,1)}</td><td>${fw(o.Q)}</td>${end}</tr>`;
+if(o.k==='r')return `<tr class="${cls}"${at}><td>${o.s}-säulig</td><td>${o.h}</td><td>${o.T}</td><td>${o.qg}</td><td>${o.n}</td><td>${o.n*45}</td><td>${o.Q}</td>${end}</tr>`;
+return `<tr class="${cls}"${at}><td>${o.h}</td><td>${o.T}</td><td>${o.qg}</td><td>${o.n}</td><td>${o.n*50}</td><td>${o.Q}</td>${end}</tr>`};
+return h+'<tbody>'+fits.map(o=>row(o,true)).join('')+bad.map(o=>row(o,false)).join('')+'</tbody>';
+}
+
+function render(){
+const d=read();
+if(!(d.q>0&&d.bf>0.2&&d.brh>0.2)){$('rkind').textContent='';$('rname').textContent='Q, b_F und BRH eingeben';$('rchk').textContent='';$('steps').innerHTML='';$('opt').innerHTML='';last=null;draw();return}
+const c=cands(d);
+const fits=c.out.filter(o=>!o.why).sort(cmp),bad=c.out.filter(o=>o.why);
+const o=fits.find(x=>x.id===pick)||fits[0]||null;
+if(o){
+$('rkind').textContent=kindOf(o)+(o===fits[0]?' · empfohlen':' · deine Wahl');
+$('rname').textContent=nameOf(o);
+$('rchk').innerHTML=`<span class="ok">✓</span> ${fw(o.Q)} W ≥ ${c.Q} W · BL ${f(o.L)} m ≤ ${f(c.BL)} m · BH ${f(o.h/1000)} m ≤ ${f(c.BH)} m`;
+}else{
+$('rkind').textContent=kind==='p'?'Flachheizkörper':kind==='r'?'Stahlröhrenradiator':'Stahlgliederradiator';
+$('rname').textContent='Passt nicht';
+$('rchk').innerHTML=c.note||'<span class="bad">✗</span> Keine Variante passt. Andere Heizkörperart, höhere Typzahl oder zwei Heizkörper wählen.';
+}
+$('steps').innerHTML=steps(d,c,o).map(s=>`<li>${s}</li>`).join('');
+$('opt').innerHTML=c.out.length?table(c,fits,bad,o&&o.id):'';
+last={d,c,o};draw();
+}
+
+const svg=$('svg');
+function draw(){
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+if(!last){svg.innerHTML='';return}
+const {d,c,o}=last,narrow=W<520;
+const ml=narrow?44:70,mr=narrow?64:110,mt=34,mb=44,winH=0.8;
+const spanX=d.bf+0.9,spanY=d.brh+winH+0.12;
+const sc=Math.min((W-ml-mr)/spanX,(H-mt-mb)/spanY);
+const ox=ml+((W-ml-mr)-spanX*sc)/2,fy=H-mb;
+const X=m=>ox+(m+0.45)*sc,Y=m=>fy-m*sc;
+let g='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>';
+g+=`<line x1="0" x2="${W}" y1="${fy}" y2="${fy}" stroke="var(--ink)" stroke-width="2"/>`;
+for(let x=4;x<W;x+=11)g+=`<line x1="${x}" y1="${fy+1}" x2="${x-8}" y2="${fy+9}" stroke="var(--mut)" stroke-width="1"/>`;
+g+=`<rect x="${X(0)}" y="${Y(d.brh+winH)}" width="${d.bf*sc}" height="${winH*sc}" fill="url(#sky)" stroke="var(--ink)" stroke-width="2"/>`;
+g+=`<line x1="${X(d.bf/2)}" x2="${X(d.bf/2)}" y1="${Y(d.brh+winH)}" y2="${Y(d.brh)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+g+=`<rect x="${X(-0.04)}" y="${Y(d.brh)}" width="${(d.bf+0.08)*sc}" height="${Math.max(4,0.03*sc)}" fill="var(--mut)"/>`;
+if(d.obst)g+=`<rect x="${X(-0.1)}" y="${Y(d.free+0.07)}" width="${(d.bf+0.2)*sc}" height="${0.07*sc}" rx="2" fill="var(--ink)" opacity=".7"/>`;
+if(c.BL>0&&c.BH>0)g+=`<rect x="${X(0.1)}" y="${Y(d.free-0.1)}" width="${c.BL*sc}" height="${c.BH*sc}" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+if(o){const L=o.L,h=o.h/1000,x0=X(d.bf/2-L/2),y0=Y(0.1+h),w=L*sc,hh=h*sc;
+g+=`<line x1="${x0+8}" x2="${x0+8}" y1="${y0+hh}" y2="${fy}" stroke="var(--mut)" stroke-width="3"/><line x1="${x0+w-8}" x2="${x0+w-8}" y1="${y0+hh}" y2="${fy}" stroke="var(--mut)" stroke-width="3"/>`;
+g+=`<rect x="${x0}" y="${y0}" width="${w}" height="${hh}" rx="3" fill="var(--blue)"/>`;
+const step=o.k==='p'?Math.max(4,0.025*sc):Math.max(3,(o.k==='r'?0.045:0.05)*sc);
+for(let x=x0+step;x<x0+w-2;x+=step)g+=`<line x1="${x}" x2="${x}" y1="${y0+3}" y2="${y0+hh-3}" stroke="#ffffff" stroke-opacity=".35"/>`;
+g+=`<rect x="${x0}" y="${y0}" width="${w}" height="3" fill="#ffffff" fill-opacity=".35"/>`;}
+const tx=(x,y,s,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}">${s}</text>`;
+g+=tx(X(d.bf/2),Y(d.brh+winH)-10,(narrow?'':'Fenster ')+f(d.bf)+' m');
+const dx=X(d.bf+0.22);
+g+=`<line x1="${dx}" x2="${dx}" y1="${fy}" y2="${Y(d.brh)}" stroke="var(--ink)"/><line x1="${dx-5}" x2="${dx+5}" y1="${Y(d.brh)}" y2="${Y(d.brh)}" stroke="var(--ink)"/>`;
+g+=tx(dx+6,Y(d.brh/2)+4,(narrow?'':'BRH ')+f(d.brh)+' m','start');
+if(d.obst){const lx=X(-0.22);g+=`<line x1="${lx}" x2="${lx}" y1="${fy}" y2="${Y(d.free)}" stroke="var(--ink)"/><line x1="${lx-5}" x2="${lx+5}" y1="${Y(d.free)}" y2="${Y(d.free)}" stroke="var(--ink)"/>`;g+=tx(lx-6,Y(d.free/2)+4,'H '+f(d.free),'end')}
+g+=tx(W/2,fy+30,o?`BL ${f(o.L)} m · BH ${f(o.h/1000)} m`:`Grenzmaß ${f(c.BL)} × ${f(c.BH)} m`);
+svg.innerHTML=g;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function setKind(k){kind=k;pick=null;for(const b of document.querySelectorAll('.kinds button'))b.setAttribute('aria-pressed',String(b.dataset.k===k))}
+function load(key){const p=PRE[key];if(!p)return;
+const c=v=>v===''?'':String(v).replace('.',',');
+$('q').value=p.q;$('t').value=p.t;$('bf').value=c(p.bf);$('brh').value=c(p.brh);$('hf').value=c(p.hf);$('tm').value=c(p.tm);$('zu').checked=p.zu;
+$('preset').value=key;setKind(p.k);render()}
+
+$('t457').innerHTML=PH.map(h=>`<table><caption>Bauhöhe ${h} mm</caption><thead><tr><th>Typ</th><th>75/65</th><th>70/55</th><th>55/45</th></tr></thead><tbody>${TYPES.map(ty=>`<tr><td>${ty}</td>${PL[h][ty].map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('');
+$('t458').innerHTML=`<thead><tr><th>BH mm</th>${[2,3,4,5,6].map(s=>`<th>${s}-säulig<br>T ${RO[s].T}</th>`).join('')}</tr></thead><tbody>${RH.map((h,i)=>`<tr><td>${h}</td>${[2,3,4,5,6].map(s=>`<td>${RO[s].a[i]} (${RO[s].b[i]})</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('t459').innerHTML=`<thead><tr><th>BH mm</th><th>N mm</th><th>T mm</th><th>75/65</th><th>70/55</th><th>55/45</th></tr></thead><tbody>${SG.map(g=>`<tr><td>${g.H}</td><td>${g.N}</td><td>${g.T}</td>${g.q.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('tasks').innerHTML=TASKS.map(t=>`<div class="task"><div class="thead"><h3>${t.t}</h3><button class="btn" type="button" data-load="${t.id}">In den Rechner</button></div><p style="margin:0">${t.a}</p><details><summary>Lösung zeigen</summary><div><ol class="steps">${t.s.map(s=>`<li>${s}</li>`).join('')}</ol></div></details></div>`).join('');
+$('terms').innerHTML=TERMS.map(t=>`<details><summary>${t[0]}</summary><div><div class="de">${t[1]}</div><div class="ru">${t[2]}</div></div></details>`).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-load]');if(b){load(b.dataset.load);$('rechner').scrollIntoView({behavior:'smooth'});return}
+const k=e.target.closest('.kinds button');if(k){setKind(k.dataset.k);render();return}
+const r=e.target.closest('tr[data-id]');if(r){pick=r.dataset.id;render()}});
+$('opt').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-id]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick=r.dataset.id;render()}});
+$('preset').addEventListener('change',e=>{if(e.target.value!=='eigen')load(e.target.value)});
+$('f').addEventListener('input',e=>{if(e.target.id==='preset')return;pick=null;$('preset').value='eigen';render()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+load('lehrer');
+}
+</script>
+</body>
+</html>
