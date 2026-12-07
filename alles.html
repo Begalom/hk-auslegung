@@ -179,7 +179,7 @@ footer{font-size:14px;color:var(--mut)}
 <p><span class="tag">1</span> Grenzmaße: b<sub>HK</sub> = 1,26 − 0,20 = <b>1,06 m</b>; h<sub>HK</sub> = 1,00 − 0,20 = <b>0,80 m</b></p>
 <p><span class="tag">a</span> Stahlröhrenradiator (Tab. 458.1), Tiefe ≤ 120 → 2-säulig (65) oder 3-säulig (105).<br>2-säulig, H 750: 57 W/Glied → n = 1100 / 57 = 19,3 → <b>20 Glieder</b>; L = 20 · 45 = 900 mm ✓; Q = 1140 W → <b>20 – 750 × 65</b><br>3-säulig (из тетради): n<sub>max</sub> = 1060 / 45 = 23 Glieder; H 350: 23 · 38 = 874 W ✗; H 450: 23 · 48 = 1104 W ✓ → <b>23 – 450 × 105</b></p>
 <p><span class="tag">b</span> Plattenheizkörper (Tab. 457.1, 75/65), Bauhöhe max. 600 (900 zu hoch).<br>Typ 11/600: 968 W/m → 1,14 m → 1,2 m &gt; 1,06 m <span class="bad">✗ passt nicht</span><br>Typ 21/600: 1302 W/m → 0,85 m → 0,9 m ✓ → 1172 W → <b>Typ 21 – 600 × 900</b><br>oder Typ 21/500: 1128 W/m → 1,0 m ✓ → 1128 W → <b>Typ 21 – 500 × 1000</b> (длиннее, лучше перехватывает холодный воздух)</p>
-<p><span class="tag">c</span> Guss-Gliederradiator: считается так же, как a), длина секции 60 mm. В тетради: <b>16 – 580 × 110</b>, L = 16 · 60 = 960 mm. Таблицы Guss на твоих фото нет, проверь по книге, что 16 · Q<sub>Glied</sub> ≥ 1100 W.</p>
+<p><span class="tag">c</span> Guss-Gliederradiator (Tab. 460.1, Glied 60 mm): n<sub>max</sub> = 1060 / 60 = 17 Glieder → Q<sub>Glied,min</sub> = 1100 / 17 = 64,7 W → kleinster Wert ≥ 64,7 bei H ≤ 800 und T ≤ 120: 580/110 = 72 W → n = 1100 / 72 = 15,3 → <b>16 Glieder</b>; L = 960 mm ✓; Q = 1152 W ✓ → <b>16 – 580 × 110</b> (так же в тетради).</p>
 <p><span class="tag">d</span> Auswahl: z. B. Typ 21 – 500 × 1000: deckt 1100 W, passt in Grenzmaße und Tiefe, fast fensterbreit (Kaltluft), preiswert, schnell regelbar. Röhrenradiator wäre hygienischer und hat mehr Strahlung, ist aber teurer.</p>
 </div>
 </div>
@@ -234,6 +234,15 @@ footer{font-size:14px;color:var(--mut)}
 <div class="scroll"><table id="t459" class="num"></table></div>
 </div>
 </div>
+<div class="cols" style="margin-top:22px"><div>
+<h3><span class="no">460.1</span> Guss-Gliederradiatoren — W pro Glied</h3>
+<p>Одна секция 60 mm. Bauhöhe = Nabenabstand + 80 mm.</p>
+<div class="scroll"><table class="num"><thead><tr><th>BH mm</th><th>N mm</th><th>T mm</th><th>75/65</th><th>70/55</th><th>55/45</th></tr></thead><tbody><tr><td>280</td><td>200</td><td>250</td><td>75</td><td>60</td><td>38</td></tr><tr><td>430</td><td>350</td><td>160</td><td>75</td><td>60</td><td>39</td></tr><tr><td>430</td><td>350</td><td>220</td><td>97</td><td>78</td><td>49</td></tr><tr><td>580</td><td>500</td><td>70</td><td>52</td><td>42</td><td>27</td></tr><tr><td>580</td><td>500</td><td>110</td><td>72</td><td>58</td><td>37</td></tr><tr><td>580</td><td>500</td><td>160</td><td>96</td><td>77</td><td>49</td></tr><tr><td>580</td><td>500</td><td>220</td><td>122</td><td>98</td><td>62</td></tr><tr><td>680</td><td>600</td><td>110</td><td>81</td><td>65</td><td>42</td></tr><tr><td>680</td><td>600</td><td>160</td><td>111</td><td>90</td><td>56</td></tr><tr><td>680</td><td>623</td><td>135</td><td>119</td><td>95</td><td>60</td></tr><tr><td>980</td><td>900</td><td>110</td><td>107</td><td>86</td><td>55</td></tr><tr><td>980</td><td>900</td><td>160</td><td>148</td><td>126</td><td>76</td></tr></tbody></table></div>
+</div><div>
+<h3>Arbeitsblatt c) mit Guss</h3>
+<p>1100 W, 75/65, Platz 1060 × 800 mm, Tiefe ≤ 120 mm.</p>
+<ol class="steps"><li>n<sub>max</sub> = 1060 : 60 = 17,7 → 17 Glieder (abrunden)</li><li>Q<sub>Glied,min</sub> = 1100 W : 17 = 64,7 W</li><li>Zeilen mit H ≤ 800 und T ≤ 120: 580/70 = 52, 580/110 = 72, 680/110 = 81 → kleinster Wert ≥ 64,7 = <b>72</b></li><li>n = 1100 : 72 = 15,3 → 16 Glieder (aufrunden); L = 960 mm ✓; Q = 1152 W ✓</li><li><b>16 – 580 × 110</b></li></ol>
+</div></div>
 <div class="cols" style="margin-top:22px">
 <div>
 <h3><span class="no">459.2</span> Strahlungsanteil</h3>
@@ -295,7 +304,7 @@ footer{font-size:14px;color:var(--mut)}
 </ul>
 </div></section>
 
-<footer class="band alt"><div class="in">Grundlage: deine Fotos aus Heft LF5/LFU2 (bs13) und Tabellenbuch SHK, Westermann, 12. Auflage, S. 457–459. Tabellen für Guss-Gliederradiatoren und die Purmo-Werte sind nicht abgeschrieben, sie stehen im Buch bzw. auf dem Herstellerblatt.</div></footer>
+<footer class="band alt"><div class="in">Grundlage: deine Fotos aus Heft LF5/LFU2 (bs13) und Tabellenbuch SHK, Westermann, 12. Auflage, S. 457–460. Purmo-Werte sind nicht abgeschrieben, sie stehen auf dem Herstellerblatt.</div></footer>
 
 <script>
 {
