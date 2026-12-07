@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Heizkörper Schritt für Schritt</title>
-<meta name="claude:search" content="Einfacher Lerntrainer: Heizkörper Schritt für Schritt auslegen. Pro Bildschirm eine kleine Frage, man tippt eine Zahl aus dem Tabellenbuch oder eine Rechnung ein und bekommt sofort richtig oder einen Tipp; darüber eine Zeichnung von Fenster und Platz für den Heizkörper. Dazu Lernkarten mit Begriffen. Ruhig, große Schrift, blau-gelb wie ein Tabellenbuch.">
+<meta name="claude:search" content="Einfacher Lerntrainer: Heizkörper Schritt für Schritt auslegen. Pro Bildschirm eine kleine Frage, man tippt eine Zahl aus dem Tabellenbuch oder eine Rechnung ein und bekommt sofort richtig oder einen Tipp; darüber eine Zeichnung von Fenster und Platz für den Heizkörper. Dazu Lernkarten mit Begriffen und ein kurzer Erklärfilm. Ruhig, große Schrift, blau-gelb wie ein Tabellenbuch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 <body>
 <header><div class="wrap">
 <h1>Heizkörper — шаг за шагом</h1>
-<div class="tabs" role="tablist"><button role="tab" id="tab-t" aria-selected="true">Задачи</button><button role="tab" id="tab-k" aria-selected="false">Определения</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tab-v" aria-selected="false">Мультик</button><button role="tab" id="tab-t" aria-selected="true">Задачи</button><button role="tab" id="tab-k" aria-selected="false">Определения</button></div>
 </div></header>
 <main><div class="wrap">
 <section id="vt">
@@ -86,6 +86,10 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 <div class="fig"><svg id="svg" role="img" aria-label="Стена с окном и местом для батареи"></svg></div>
 <div class="path" id="path"><span>Место</span><span>Минимум</span><span>Таблица</span><span>Длина</span><span>Хватает?</span></div>
 <details class="rule"><summary>Как самому выбрать тип и высоту</summary><div><p><b>Flachheizkörper:</b> 1) Минимум на 1 метр = нужные ватты ÷ место по ширине. 2) В таблице 457.1, в столбце своей температуры и только для высот, которые влезают, найди самое маленькое число не меньше этого минимума. 3) В какой строке и таблице оно стоит, такой у тебя тип и такая высота.</p><p><b>Батарея из секций:</b> 1) Сколько секций влезает = место ÷ ширина секции, округлить вниз. 2) Минимум на секцию = ватты ÷ число секций. 3) В таблице (458.1 Röhren, 460.1 Guss) найди самое маленькое число не меньше минимума, только подходящая глубина и высота. Ширина секции: Röhren 45 мм, Stahl 50 мм, Guss 60 мм. Запомни: сколько влезает — вниз, сколько нужно — вверх.</p></div></details><div class="card" id="card"></div>
+</section>
+<section id="vv" hidden>
+<video id="vid" controls playsinline preload="metadata" src="video/hk-erklaerung.mp4" style="width:100%;border-radius:12px;background:#000;display:block"></video>
+<p style="margin:10px 0 0">Посмотри мультик целиком, потом реши задачи 1 и 5 сам во вкладке «Задачи».</p>
 </section>
 <section id="vk" hidden>
 <div class="fcnt" id="fcnt"></div>
@@ -244,7 +248,7 @@ $('facts').innerHTML=showA?'<button class="btn" type="button" id="kn">Знаю �
 const queue=CARDS.map((_,i)=>i);
 function nextCard(again){const cur=queue.shift();if(again)queue.push(cur);if(!queue.length)CARDS.forEach((_,i)=>queue.push(i));ci=queue[0];showA=false;card()}
 
-function view(v){const t=v==='t';$('vt').hidden=!t;$('vk').hidden=t;$('tab-t').setAttribute('aria-selected',String(t));$('tab-k').setAttribute('aria-selected',String(!t));if(t)draw();else card()}
+function view(v){for(const k of ['t','k','v']){$('v'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',String(k===v))}if(v!=='v'){const vd=$('vid');if(vd)vd.pause()}if(v==='t')draw();if(v==='k')card()}
 
 document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;
@@ -256,6 +260,7 @@ if(b.id==='next')return start(ti+1);
 if(b.id==='again')return start(ti);
 if(b.id==='tab-t')return view('t');
 if(b.id==='tab-k')return view('k');
+if(b.id==='tab-v')return view('v');
 if(b.id==='ks'){showA=true;return card()}
 if(b.id==='kn')return nextCard(false);
 if(b.id==='kr')return nextCard(true);
