@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Heizkörper Schritt für Schritt</title>
-<meta name="claude:search" content="Einfacher Lerntrainer: Heizkörper Schritt für Schritt auslegen. Pro Bildschirm eine kleine Frage, man tippt eine Zahl aus dem Tabellenbuch oder eine Rechnung ein und bekommt sofort richtig oder einen Tipp; darüber eine Zeichnung von Fenster und Platz für den Heizkörper. Dazu Lernkarten mit Begriffen und ein kurzer Erklärfilm. Ruhig, große Schrift, blau-gelb wie ein Tabellenbuch.">
+<meta name="claude:search" content="Einfacher Lerntrainer: Heizkörper Schritt für Schritt auslegen. Pro Bildschirm eine kleine Frage, man tippt eine Zahl aus dem Tabellenbuch oder eine Rechnung ein und bekommt sofort richtig oder einen Tipp; darüber eine Zeichnung von Fenster und Platz für den Heizkörper. Dazu Lernkarten mit Begriffen, ein Quiz, welche Tabelle zu welcher Heizkörperart gehört, und ein kurzer Erklärfilm. Ruhig, große Schrift, blau-gelb wie ein Tabellenbuch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -68,16 +68,27 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 .fr{font-size:17px;color:var(--mut)}
 .fcnt{color:var(--mut);font-size:15px;margin-bottom:8px}
 .rule{border:1px solid var(--line);border-radius:12px;background:var(--ysoft);margin-bottom:12px}.rule summary{cursor:pointer;font-weight:700;padding:12px 16px;min-height:44px}.rule>div{padding:0 16px 12px;font-size:17px}.rule p{margin:0 0 8px}
+.tabs{overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;white-space:nowrap}
+.tde{font-size:21px;line-height:1.4;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.tde mark{background:var(--yel);color:#15181d;border-radius:4px;padding:0 3px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.opts button{font:inherit;font-size:17px;text-align:left;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:disabled{cursor:default;opacity:1}
+.opts b{display:block}
+.opts button.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opts button.yes{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.rule ul{margin:0;padding-left:20px}.rule li+li{margin-top:2px}
 .foot{margin-top:28px;font-size:15px;color:var(--mut)}
 .foot a{color:var(--blue)}
 [hidden]{display:none!important}
+@media(max-width:560px){.tabs button{padding:0 12px;font-size:16px}}
 @media(max-width:480px){.path span{font-size:12px;padding:6px 2px}.qq{font-size:19px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <h1>Heizkörper — шаг за шагом</h1>
-<div class="tabs" role="tablist"><button role="tab" id="tab-v" aria-selected="false">Мультик</button><button role="tab" id="tab-t" aria-selected="true">Задачи</button><button role="tab" id="tab-k" aria-selected="false">Определения</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tab-v" aria-selected="false">Мультик</button><button role="tab" id="tab-t" aria-selected="true">Задачи</button><button role="tab" id="tab-q" aria-selected="false">Какая таблица?</button><button role="tab" id="tab-k" aria-selected="false">Определения</button></div>
 </div></header>
 <main><div class="wrap">
 <section id="vt">
@@ -91,6 +102,20 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 <div class="pills" id="lang"><button aria-pressed="true" data-src="video/hk-erklaerung.mp4?v=2">Русский</button><button aria-pressed="false" data-src="video/hk-erklaerung-de.mp4?v=1">Deutsch</button></div>
 <video id="vid" controls playsinline preload="metadata" src="video/hk-erklaerung.mp4?v=2" style="width:100%;border-radius:12px;background:#000;display:block"></video>
 <p style="margin:10px 0 0">Посмотри мультик целиком, лучше сначала по-русски, потом по-немецки: на экзамене слова будут немецкие. Потом реши задачи 1 и 5 сам во вкладке «Задачи».</p>
+</section>
+<section id="vq" hidden>
+<details class="rule"><summary>Шпаргалка: слово в задании → таблица</summary><div><ul>
+<li><b>Flachheizkörper, Plattenheizkörper, Kompaktheizkörper, Typ 10–33</b> → 457.1</li>
+<li><b>Röhrenradiator, zwei-/drei-/viersäulig, Krankenhaus, Kindergarten</b> → 458.1</li>
+<li><b>bodentiefes Fenster</b> (окно до пола) → 458.2 Bankradiator</li>
+<li><b>Bad, Handtuch</b> → 459.1</li>
+<li><b>Strahlung</b> → 459.2 (только для обоснования)</li>
+<li><b>Glieder aus Stahl</b> → 459.4</li>
+<li><b>Guss, gusseisern</b> (часто в Altbau) → 460.1</li>
+<li><b>Тип не указан</b> → 457.1, Flachheizkörper</li>
+</ul></div></details>
+<div class="fcnt" id="qcnt"></div>
+<div class="card" id="qcard"></div>
 </section>
 <section id="vk" hidden>
 <div class="fcnt" id="fcnt"></div>
@@ -249,7 +274,42 @@ $('facts').innerHTML=showA?'<button class="btn" type="button" id="kn">Знаю �
 const queue=CARDS.map((_,i)=>i);
 function nextCard(again){const cur=queue.shift();if(again)queue.push(cur);if(!queue.length)CARDS.forEach((_,i)=>queue.push(i));ci=queue[0];showA=false;card()}
 
-function view(v){for(const k of ['t','k','v']){$('v'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',String(k===v))}if(v!=='v'){const vd=$('vid');if(vd)vd.pause()}if(v==='t')draw();if(v==='k')card()}
+const OPTS=[['457.1','Flachheizkörper'],['458.1','Stahlröhrenradiatoren'],['458.2','Bankradiatoren'],['459.1','Handtuch-Radiatoren'],['459.2','Strahlungsanteil'],['459.4','Stahlgliederradiatoren'],['460.1','Guss-Gliederradiatoren']];
+const QUIZ=[
+{t:'Wählen Sie für das Wohnzimmer einen geeigneten Flachheizkörper aus.',k:['Flachheizkörper'],a:'457.1',w:'Flachheizkörper → 457.1. Там ватты на 1 метр длины.'},
+{t:'Gesucht ist ein Plattenheizkörper Typ 22. Geben Sie Bauhöhe und Baulänge an.',k:['Plattenheizkörper','Typ 22'],a:'457.1',w:'Plattenheizkörper — другое название Flachheizkörper. Typ 10, 11, 21, 22, 33 есть только в 457.1.'},
+{t:'Es soll ein Kompaktheizkörper mit Ventileinsatz eingebaut werden.',k:['Kompaktheizkörper'],a:'457.1',w:'Kompaktheizkörper — тоже плоская батарея. В 457.1 так и написано: «Kompaktausführung mit Einbauventil».'},
+{t:'Anzugeben sind: Typ, Bauhöhe und Baulänge des Heizkörpers.',k:['Typ','Baulänge'],a:'457.1',w:'Typ и Baulänge спрашивают только у Flachheizkörper. У секционных спрашивают число секций (Gliederzahl).'},
+{t:'Keine Angabe zur Heizkörperart. Gegeben: Norm-Heizlast 900 W, Wohnung, Fensterbreite 1,20 m.',k:['Keine Angabe zur Heizkörperart'],a:'457.1',w:'Тип не указан → бери Flachheizkörper и напиши в обоснование: «Standard im Wohnbau».'},
+{t:'Gewählt wird ein Stahlröhrenradiator, dreisäulig.',k:['Stahlröhrenradiator','dreisäulig'],a:'458.1',w:'Röhrenradiator и Säulen (zwei-, drei-, viersäulig) → 458.1. Там ватты на одну секцию (Glied).'},
+{t:'Patientenzimmer im Krankenhaus: Der Heizkörper muss hygienisch und leicht zu reinigen sein.',k:['Krankenhaus','hygienisch'],a:'458.1',w:'Гигиена (Krankenhaus, Kindergarten, Seniorenheim) → Röhrenradiator 458.1. Это написано в 458.1 под «Produktvorteile».'},
+{t:'Anzugeben sind: Gliederzahl, Bauhöhe und Säulenzahl.',k:['Säulenzahl'],a:'458.1',w:'Säulenzahl (сколько трубок в глубину) бывает только у Röhrenradiator → 458.1.'},
+{t:'Kindergarten: Heizkörper ohne scharfe Ecken und Kanten unter dem Fenster.',k:['Kindergarten','ohne scharfe Ecken und Kanten'],a:'458.1',w:'Kindergarten, «ohne scharfe Ecken und Kanten» → Röhrenradiator 458.1, так написано в Produktvorteile.'},
+{t:'Das Fenster ist bodentief, es gibt keine Brüstung. Der Heizkörper steht vor der Glasfläche.',k:['bodentief'],a:'458.2',w:'Окно до пола (bodentief) → низкий Bankradiator перед стеклом → 458.2.'},
+{t:'Im Bad soll ein Heizkörper montiert werden, auf dem man Handtücher trocknen kann.',k:['Bad','Handtücher'],a:'459.1',w:'Bad и Handtücher → Handtuch-Radiator → 459.1.'},
+{t:'Im Altbau hängen gusseiserne Gliederheizkörper. Ersetzen Sie einen davon gleichwertig.',k:['gusseiserne'],a:'460.1',w:'Guss, gusseisern → 460.1. Одна секция там шириной 60 мм.'},
+{t:'Gliederheizkörper aus Stahl, Bautiefe 160 mm, Nabenabstand 500 mm.',k:['aus Stahl'],a:'459.4',w:'Glieder aus Stahl → 459.4. Не путай с Guss (460.1): там тоже Glieder, но из чугуна.'},
+{t:'Begründen Sie: Wie viel Prozent seiner Wärme gibt ein Typ 10 als Strahlung an den Raum ab?',k:['Strahlung'],a:'459.2',w:'Strahlung (излучение) → 459.2. Эта таблица нужна для обоснования, а не для размера батареи.'}];
+let qOrder=[],qi=0,qFirst=0,qMiss=[],qTried=[],qSolved=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qStart(list){qOrder=shuffle([...(list||QUIZ.map((_,i)=>i))]);qi=0;qFirst=0;qMiss=[];qNew()}
+function qNew(){qTried=[];qSolved=false;quiz()}
+function qMark(q){let t=q.t;for(const k of q.k)t=t.replace(k,'<mark>'+k+'</mark>');return t}
+function quiz(){
+if(qi>=qOrder.length){
+$('qcnt').textContent='';
+$('qcard').innerHTML='<div class="done"><h2>Готово!</h2><div class="big">'+qFirst+' из '+qOrder.length+'</div><p class="mean">с первого раза</p></div><div class="acts">'+(qMiss.length?'<button class="btn" type="button" id="qmiss">Повторить ошибки ('+qMiss.length+')</button>':'')+'<button class="btn'+(qMiss.length?' ghost':'')+'" type="button" id="qagain">Ещё раз всё</button></div>';
+return}
+const q=QUIZ[qOrder[qi]];
+$('qcnt').textContent='Вопрос '+(qi+1)+' из '+qOrder.length;
+let h='<p class="cnt">Из какой таблицы ты возьмёшь числа?</p><div class="tde" lang="de">'+(qSolved||qTried.length?qMark(q):q.t)+'</div><div class="opts">'+OPTS.map(([n,name])=>{const c=qSolved&&n===q.a?'yes':qTried.includes(n)?'no':'';return '<button type="button" data-q="'+n+'" class="'+c+'"'+(qSolved||qTried.includes(n)?' disabled':'')+'><b>'+n+'</b> '+name+'</button>'}).join('')+'</div>';
+if(qSolved)h+='<div class="fb ok">'+(qTried.length?'Теперь верно. ':'Верно! ')+q.w+'</div><div class="acts"><button class="btn" type="button" id="qnext">Дальше →</button></div>';
+else if(qTried.length)h+='<div class="fb no">Нет. Посмотри на выделенное слово и попробуй ещё.</div>';
+$('qcard').innerHTML=h;
+if(qSolved){const n=$('qnext');if(n)n.focus({preventScroll:true})}
+}
+
+function view(v){for(const k of ['t','q','k','v']){$('v'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',String(k===v))}if(v!=='v'){const vd=$('vid');if(vd)vd.pause()}if(v==='t')draw();if(v==='k')card();if(v==='q')quiz()}
 
 document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;
@@ -262,6 +322,11 @@ if(b.id==='again')return start(ti);
 if(b.id==='tab-t')return view('t');
 if(b.id==='tab-k')return view('k');
 if(b.id==='tab-v')return view('v');
+if(b.id==='tab-q')return view('q');
+if(b.dataset.q!=null){const q=QUIZ[qOrder[qi]];if(qSolved)return;if(b.dataset.q===q.a){qSolved=true;if(qTried.length)qMiss.push(qOrder[qi]);else qFirst++}else if(!qTried.includes(b.dataset.q))qTried.push(b.dataset.q);return quiz()}
+if(b.id==='qnext'){qi++;return qNew()}
+if(b.id==='qagain')return qStart();
+if(b.id==='qmiss')return qStart(qMiss);
 if(b.parentNode&&b.parentNode.id==='lang'){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b));const vd=$('vid');vd.pause();vd.src=b.dataset.src;vd.load();return}
 if(b.id==='ks'){showA=true;return card()}
 if(b.id==='kn')return nextCard(false);
@@ -269,6 +334,7 @@ if(b.id==='kr')return nextCard(true);
 });
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='frm'&&!solved)check()});
 start(0);
+qStart();
 }
 </script>
 </body>
