@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Heizkörper Schritt für Schritt</title>
-<meta name="claude:search" content="Einfacher Lerntrainer: Heizkörper Schritt für Schritt auslegen. Pro Bildschirm eine kleine Frage, man tippt eine Zahl aus dem Tabellenbuch oder eine Rechnung ein und bekommt sofort richtig oder einen Tipp; darüber eine Zeichnung von Fenster und Platz für den Heizkörper. Dazu Lernkarten mit Begriffen, ein Quiz, welche Tabelle zu welcher Heizkörperart gehört, und ein kurzer Erklärfilm. Ruhig, große Schrift, blau-gelb wie ein Tabellenbuch.">
+<meta name="claude:search" content="Einfacher Lerntrainer: Heizkörper Schritt für Schritt auslegen. Pro Bildschirm eine kleine Frage, man tippt eine Zahl aus dem Tabellenbuch oder eine Rechnung ein und bekommt sofort richtig oder einen Tipp; darüber eine Zeichnung von Fenster und Platz für den Heizkörper. Dazu Lernkarten mit Begriffen, ein Quiz, welche Tabelle zu welcher Heizkörperart gehört, Steckbriefe aller Heizkörperarten aus dem Tabellenbuch (Seiten 457 bis 460), und ein kurzer Erklärfilm. Ruhig, große Schrift, blau-gelb wie ein Tabellenbuch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -78,17 +78,45 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 .opts button.no{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
 .opts button.yes{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
 .rule ul{margin:0;padding-left:20px}.rule li+li{margin-top:2px}
+.ah{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 4px}
+.ah h2{font-size:clamp(24px,4.6vw,30px);line-height:1.1;margin:0}
+.tb{background:var(--yel);color:#15181d;font-weight:700;border-radius:6px;padding:2px 8px;font-size:15px}
+.aru{color:var(--mut);font-size:17px;margin:0 0 12px}
+.hkfig{border:1px solid var(--line);border-radius:12px;background:var(--wall);margin:0 0 14px;overflow:hidden}
+.hkfig svg{display:block;width:100%;height:auto;max-height:190px}
+.hkfig .o{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.hkfig .t{stroke:var(--mut);stroke-width:1}
+.hkfig .fl{stroke:var(--mut);stroke-width:2}
+.hkfig .win{fill:var(--blue);fill-opacity:.12;stroke:var(--mut)}
+.hkfig .tb2{stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.hkfig .ti{stroke:var(--panel);stroke-width:5;stroke-linecap:round}
+.hkfig .tw{fill:var(--ysoft);stroke:var(--ink);stroke-width:1.5}
+.hkfig .ar{stroke:var(--bad);stroke-width:2.5;fill:none}
+.hkfig .ab{stroke:var(--blue);stroke-width:2.5;fill:none}
+.hkfig text{font:700 15px "Source Sans 3",system-ui,sans-serif;fill:var(--ink)}
+.sec{margin:0 0 14px}
+.sec h3{font-size:15px;letter-spacing:.03em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+.sec ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sec li{position:relative;padding-left:16px}
+.sec li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.sec.plus li::before{background:var(--ok)}
+.sec.minus li::before{background:var(--bad)}
+.sec .d{display:block;font-weight:600}
+.r{display:block;color:var(--mut);font-size:16px}
+.pq{background:var(--ysoft);border-radius:12px;padding:14px 16px;margin-top:6px}
+.pq p{margin:0 0 8px}.pq p:last-child{margin-bottom:0}
+.pq .qd{font-weight:700;font-size:19px}
 .foot{margin-top:28px;font-size:15px;color:var(--mut)}
 .foot a{color:var(--blue)}
 [hidden]{display:none!important}
-@media(max-width:560px){.tabs button{padding:0 12px;font-size:16px}}
+@media(max-width:560px){.tabs{flex-wrap:wrap;overflow:visible;padding-bottom:10px;gap:6px}.tabs button{padding:0 12px;font-size:16px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35)}.tabs button[aria-selected=true]{border-color:transparent}}
 @media(max-width:480px){.path span{font-size:12px;padding:6px 2px}.qq{font-size:19px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <h1>Heizkörper — шаг за шагом</h1>
-<div class="tabs" role="tablist"><button role="tab" id="tab-v" aria-selected="false">Мультик</button><button role="tab" id="tab-t" aria-selected="true">Задачи</button><button role="tab" id="tab-q" aria-selected="false">Какая таблица?</button><button role="tab" id="tab-k" aria-selected="false">Определения</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="tab-v" aria-selected="false">Мультик</button><button role="tab" id="tab-t" aria-selected="true">Задачи</button><button role="tab" id="tab-q" aria-selected="false">Какая таблица?</button><button role="tab" id="tab-a" aria-selected="false">Виды</button><button role="tab" id="tab-k" aria-selected="false">Определения</button></div>
 </div></header>
 <main><div class="wrap">
 <section id="vt">
@@ -116,6 +144,10 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 </ul></div></details>
 <div class="fcnt" id="qcnt"></div>
 <div class="card" id="qcard"></div>
+</section>
+<section id="va" hidden>
+<div class="pills" id="apills" role="group" aria-label="Вид батареи"></div>
+<div class="card" id="acard"></div>
 </section>
 <section id="vk" hidden>
 <div class="fcnt" id="fcnt"></div>
@@ -309,7 +341,182 @@ $('qcard').innerHTML=h;
 if(qSolved){const n=$('qnext');if(n)n.focus({preventScroll:true})}
 }
 
-function view(v){for(const k of ['t','q','k','v']){$('v'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',String(k===v))}if(v!=='v'){const vd=$('vid');if(vd)vd.pause()}if(v==='t')draw();if(v==='k')card();if(v==='q')quiz()}
+const ARTEN=[
+{p:'Основа',de:'Strahlung und Konvektion',ru:'Как батарея отдаёт тепло. Это нужно для всех видов.',tab:'459.2',sk:'basis',
+parts:[
+['Два способа',[
+['Strahlung: Die Wärme geht direkt auf Menschen und Wände.','Излучение: греет тебя напрямую, как солнце.'],
+['Konvektion: Die Luft wird am Heizkörper warm, steigt nach oben und verteilt sich im Raum.','Конвекция: батарея греет воздух, он поднимается и гуляет по комнате.'],
+['Je höher der Strahlungsanteil, desto größer der Heizkomfort.','Чем больше излучения, тем уютнее.']]],
+['Сколько излучения идёт в комнату (Tab. 459.2)',[
+['Flachheizkörper Typ 10: 36 % · Typ 22: 13 % · Typ 33: 11 %','Чем больше пластин и рёбер, тем меньше излучения.'],
+['Röhrenradiator 2-säulig: 28 % · 4-säulig: 16 %','Больше трубок в глубину, меньше излучения.'],
+['Guss 28 % · Stahlglieder 26 % · Konvektor 3–6 %','Конвектор почти не излучает.']]],
+['4 группы по DIN EN 442',[
+['Gliederheizkörper (Radiatoren), Flachheizkörper, Sonderformen, Konvektoren','Секционные, плоские, особые (полотенцесушитель, Bankradiator) и конвекторы.']]]],
+q:['Erklären Sie den Unterschied zwischen Strahlung und Konvektion.','Strahlung: Die Wärme geht direkt vom Heizkörper auf Menschen und Wände. Konvektion: Die Luft wird am Heizkörper erwärmt, steigt nach oben und verteilt sich im Raum. Je mehr Strahlung, desto angenehmer ist die Wärme.','Излучение греет напрямую, конвекция греет воздух. Больше излучения — уютнее.']},
+{p:'Flach · 457.1',de:'Flachheizkörper',ru:'Плоская (панельная) батарея. Ещё называют Plattenheizkörper или Kompaktheizkörper.',tab:'457.1',sk:'flach',
+parts:[
+['Как устроена',[
+['Stahlplatten mit Wasserkanälen, dazwischen Konvektionsbleche (Lamellen)','Стальные пластины, внутри течёт вода, между ними рёбра.'],
+['Typ 21: erste Zahl = Platten, zweite Zahl = Konvektionsbleche','Typ 21 = 2 пластины и 1 ряд рёбер. Бывают 10, 11, 20, 21, 22, 30, 33.'],
+['Typ 10, 20, 30 ohne Konvektionsbleche: bei hohen hygienischen Anforderungen','Без рёбер их легко мыть, поэтому для больниц.'],
+['Kompaktausführung mit Einbauventil (Ventilheizkörper, 457.2)','Клапан уже встроен на заводе.']]],
+['Как греет',[
+['Typ 10: 36 % Strahlung, Typ 33: nur 11 %','Тонкая больше излучает, толстая больше греет воздух.']]],
+['Плюсы',[
+['flach, braucht wenig Platz','Тонкая, занимает мало места.'],
+['günstig, leicht, viele Größen','Дешёвая, лёгкая, много размеров.'],
+['wenig Wasserinhalt → reagiert schnell, gut regelbar','Мало воды: быстро нагревается и остывает.']]],
+['Минусы',[
+['Lamellen sammeln Staub, schwer zu reinigen','В рёбрах копится пыль.'],
+['Typ 22 und 33 geben wenig Strahlung ab','Толстые типы греют в основном воздух.']]],
+['Где ставят',[
+['Standard im Wohnungsbau: Wohnung, Büro, Schule','Обычная батарея в квартирах и офисах.'],
+['Typ 22/33 auch für Wärmepumpen (niedrige Temperaturen)','С тепловым насосом берут толстые типы.']]]],
+q:['Was bedeutet Typ 21 – 600 × 1200?','Flachheizkörper mit 2 Platten und 1 Konvektionsblech, Bauhöhe 600 mm, Baulänge 1200 mm.','2 пластины, 1 ряд рёбер, высота 600 мм, длина 1200 мм.']},
+{p:'Röhren · 458.1',de:'Stahlröhrenradiator',ru:'Трубчатая батарея: секции из тонких вертикальных стальных трубок.',tab:'458.1',sk:'roehren',
+parts:[
+['Как устроена',[
+['aus Stahlrohren und Blechteilen','Из стальных трубок и листовых деталей.'],
+['2- bis 6-säulig: Bautiefe 65, 105, 145, 185, 225 mm','Säule = трубка в глубину. По глубине видно число трубок.'],
+['Glied ca. 45 mm, Bauhöhe 190 bis ca. 3000 mm, max. 60 Glieder','Любая высота, до 60 секций.'],
+['Bezeichnung 24 – 500 × 65 = Gliederzahl – Bauhöhe × Bautiefe','В таблице ватты на одну секцию, в скобках для 55/45.']]],
+['Как греет',[
+['2-säulig ca. 40 % Strahlung; je mehr Säulen, desto weniger','28 % в комнату и 14 % на стену. У Karina: 2 трубки 40 %, 4 трубки 25 %, 6 трубок 20 %.']]],
+['Плюсы (Produktvorteile в книге)',[
+['hygienisch und leicht zu reinigen (glatte Oberflächen)','Гигиенично, легко мыть.'],
+['ohne scharfe Ecken und Kanten','Нет острых углов, не поранишься.'],
+['optimaler Korrosionsschutz (3-Stufenlackierung)','Три слоя краски, не ржавеет.'],
+['geringer Platzbedarf, auch gebogen oder als Raumteiler','Узкая, бывает гнутой, красиво в интерьере.']]],
+['Минусы',[
+['teurer als ein Flachheizkörper','Дороже плоской.']]],
+['Где ставят',[
+['Krankenhaus, Kindergarten, Seniorenheim, Bad','Там, где важны гигиена и безопасность.']]]],
+q:['Warum wählt man im Kindergarten einen Röhrenradiator?','Er ist hygienisch und leicht zu reinigen und hat keine scharfen Ecken und Kanten. Deshalb ist die Verletzungsgefahr gering.','Гигиенично, легко мыть, нет острых углов.']},
+{p:'Bank · 458.2',de:'Bankradiator',ru:'Низкая длинная трубчатая батарея на ножках перед окном до пола.',tab:'458.2',sk:'bank',
+parts:[
+['Как устроена',[
+['Stahlröhrenradiator, sehr niedrig: Bauhöhe 160–397 mm','Тот же трубчатый, только низкий и длинный.'],
+['Baulänge 1500, 2000, 2500 mm, Bautiefe 145–225 mm','В таблице ватты на всю батарею (70/55, в скобках 55/45).'],
+['steht auf höhenverstellbaren Konsolen: 3 bis 2000 mm Länge, 4 ab 2000 mm','Стоит на ножках на полу, а не висит на стене.']]],
+['Как греет',[
+['fängt den Kaltluftabfall vor der Glasfläche auf','Останавливает холодный воздух, который падает от большого стекла.']]],
+['Плюсы',[
+['passt vor bodentiefe Fenster ohne Brüstung','Подходит, когда под окном нет стены.'],
+['niedrig, man sieht frei durch das Fenster','Низкая, не закрывает вид.']]],
+['Минусы',[
+['Befestigung im Fußboden muss früh geplant werden','Ножки крепят к полу, это планируют ещё до стяжки.'],
+['vor Glas ist ein Strahlungsschirm empfehlenswert (459.2)','Часть тепла уходит в стекло, поэтому ставят экран.']]],
+['Где ставят',[
+['vor bodentiefen Fenstern, Glasfassaden, im Wintergarten','Окна до пола, стеклянные фасады, зимний сад.']]]],
+q:['Welcher Heizkörper eignet sich vor einem bodentiefen Fenster?','Ein Bankradiator (niedriger Röhrenradiator auf Konsolen) oder ein Unterflurkonvektor im Boden. Er fängt den Kaltluftabfall vor der Glasfläche auf.','Bankradiator или конвектор в полу: они ловят холодный воздух от стекла.']},
+{p:'Handtuch · 459.1',de:'Handtuch-Radiator',ru:'Полотенцесушитель (Badheizkörper): «лесенка» из горизонтальных трубок в ванной.',tab:'459.1',sk:'handtuch',
+parts:[
+['Как устроена',[
+['Leiter aus waagerechten Rohren, Bauhöhe 700 / 1110 mm, Breite 500–750 mm, Tiefe 59 mm','Лесенка, на перекладины вешают полотенца.'],
+['Werte für 24 °C Raumtemperatur (Bad), Klammerwerte für 20 °C','В ванной считают 24 °C, а не 20.'],
+['Elektro-Heizpatrone möglich: 300–1500 W, max. 70 °C','Можно вставить электрический ТЭН, тогда греет и летом без отопления.']]],
+['Плюсы',[
+['trocknet und wärmt Handtücher und heizt das Bad','Сушит полотенца и греет ванную.'],
+['mit Heizpatrone auch im Sommer nutzbar','С ТЭНом работает и летом.']]],
+['Минусы',[
+['Handtücher decken ab: 10–40 % weniger Leistung','Полотенца закрывают батарею, тепла меньше. Поэтому берут побольше.']]],
+['Где ставят',[
+['Bad, Gäste-WC','Ванная, туалет.']]]],
+q:['Worauf achten Sie bei der Auswahl eines Handtuch-Radiators?','Im Bad rechnet man mit 24 °C Raumtemperatur. Handtücher verringern die Leistung um 10 bis 40 %, deshalb wählt man den Heizkörper größer. Mit einer Elektro-Heizpatrone kann man auch im Sommer Handtücher trocknen.','24 °C, полотенца забирают 10–40 % тепла, ТЭН для лета.']},
+{p:'Stahlglieder · 459.4',de:'Stahlgliederradiator',ru:'Секционная батарея из стального листа. Похожа на чугунную, но легче.',tab:'459.4',sk:'stahl',
+parts:[
+['Как устроена',[
+['einzelne Glieder aus Stahlblech, verschweißt (DIN 4703)','Отдельные секции из стали, сваренные вместе.'],
+['Bauhöhe 300, 450, 600, 1000 mm, Bautiefe 110–250 mm, Glied 50 mm','Ширина одной секции 50 мм.'],
+['Bezeichnung 19 – 600 × 110 = Gliederzahl – Bauhöhe × Bautiefe','В таблице ватты на одну секцию.']]],
+['Как греет',[
+['ca. 26 % Strahlung','Примерно как чугун.']]],
+['Плюсы',[
+['viel leichter als Guss (1,3–4,4 kg je Glied)','Намного легче чугуна.'],
+['günstiger und reagiert schneller als Guss','Дешевле и быстрее нагревается.']]],
+['Минусы',[
+['rostet leichter als Guss','Ржавеет быстрее чугуна.'],
+['Zwischenräume schwer zu reinigen','Между секциями трудно мыть.']]],
+['Где ставят',[
+['Altbau (Ersatz für alte Radiatoren), Treppenhaus, Nebenräume','Старые дома, лестницы, подсобки.']]]],
+q:['Was ist der Unterschied zwischen einem Stahlglieder- und einem Gussradiator?','Beide bestehen aus einzelnen Gliedern. Stahlglieder sind leichter, günstiger und reagieren schneller. Guss ist sehr schwer, hält aber sehr lange und speichert die Wärme.','Оба из секций. Сталь легче и быстрее, чугун тяжёлый, но служит очень долго.']},
+{p:'Guss · 460.1',de:'Guss-Gliederradiator',ru:'Чугунная батарея, как в старых домах.',tab:'460.1',sk:'guss',
+parts:[
+['Как устроена',[
+['Glieder aus Gusseisen, mit Nippeln verbunden (DIN 4703)','Чугунные секции, соединены ниппелями.'],
+['Glied 60 mm, Bauhöhe 280–980 mm, Bautiefe 70–250 mm','Ширина одной секции 60 мм.'],
+['sehr schwer: 3–9,5 kg je Glied; auch für Dampf (Spalte NDD)','Очень тяжёлая, работает даже с паром.'],
+['Bezeichnung 18 – 580 × 110','18 секций, высота 580 мм, глубина 110 мм.']]],
+['Как греет',[
+['ca. 28 % Strahlung, speichert die Wärme lange','Долго держит тепло.']]],
+['Плюсы',[
+['sehr langlebig und korrosionsbeständig','Служит очень долго, не ржавеет.'],
+['reparierbar: Glieder kann man ergänzen oder tauschen','Можно добавить или заменить секцию.']]],
+['Минусы',[
+['sehr schwer → Montage aufwendig, Wand muss tragen','Очень тяжёлая, нужна крепкая стена.'],
+['träge: reagiert langsam, schlecht regelbar','Медленно нагревается и остывает.'],
+['teuer, schwer zu reinigen','Дорогая, трудно мыть.']]],
+['Где ставят',[
+['Altbau, Denkmalschutz, Treppenhaus, Dampfheizung','Старые и исторические дома, лестницы.']]]],
+q:['Nennen Sie Vor- und Nachteile eines Gussradiators.','Vorteile: sehr langlebig, korrosionsbeständig, speichert die Wärme, reparierbar. Nachteile: sehr schwer, träge regelbar, teuer.','Плюсы: долго служит, держит тепло. Минусы: тяжёлая, медленная, дорогая.']},
+{p:'Konvektor',de:'Konvektor',ru:'Батарея, которая греет почти только воздух. Часто спрятана в полу.',tab:'459.2',sk:'konv',
+parts:[
+['Как устроен',[
+['Rohr mit vielen Lamellen in einem Schacht oder Gehäuse','Трубка с множеством тонких рёбер в коробе.'],
+['Kaminwirkung: kalte Luft unten rein, warme Luft oben raus','Как печная труба: холодный воздух входит снизу, тёплый выходит сверху.'],
+['Unterflurkonvektor: im Fußboden mit Gitter; Gebläsekonvektor: mit Ventilator','Бывает в полу под решёткой или с вентилятором.']]],
+['Как греет',[
+['fast nur Konvektion: 3–6 % Strahlung, mit Verkleidung 0 %','Почти без излучения.']]],
+['Плюсы',[
+['hohe Leistung, schnell warm, gut regelbar','Быстро греет.'],
+['im Boden unsichtbar, das Fenster bleibt frei','В полу его не видно.']]],
+['Минусы',[
+['kaum Strahlung → weniger behaglich','Тепло менее уютное.'],
+['wirbelt Staub auf, Schacht muss gereinigt werden; Gebläse macht Geräusche','Поднимает пыль, вентилятор шумит.']]],
+['Где ставят',[
+['vor bodentiefen Fenstern und Glasfassaden, Wintergarten, Schaufenster','Перед окнами до пола и витринами.']]]],
+q:['Was ist ein Konvektor? Nennen Sie einen Vor- und einen Nachteil.','Ein Heizkörper aus Rohren mit Lamellen, der die Wärme fast nur durch Konvektion abgibt. Vorteil: schnell regelbar, hohe Leistung. Nachteil: kaum Strahlung, er wirbelt Staub auf.','Почти только тёплый воздух. Быстрый, но поднимает пыль и почти не излучает.']},
+{p:'Wärmepumpe · 460.2',de:'Niedertemperatur-Heizkörper',ru:'Батарея для не очень горячей воды, то есть для теплового насоса.',tab:'460.2',sk:'nt',
+parts:[
+['Зачем',[
+['Wärmepumpe: niedrige Vorlauftemperatur, z. B. 55/45 oder 45/35 °C','Тепловой насос даёт не такую горячую воду.'],
+['bei 55/45 °C gibt ein normaler Heizkörper nur etwa die Hälfte ab','Пример: Typ 22/600 даёт 1688 W/m при 75/65, а при 55/45 только 864 W/m.'],
+['deshalb größere Heizkörper: Typ 22/33 oder NT-Heizkörper','Поэтому батарея должна быть больше.']]],
+['Особенности (Tab. 460.2)',[
+['geringe Masse, wenig Wasserinhalt → schnelle Reaktion','Мало воды, быстро реагирует на солнце и холод.'],
+['Konvektionslamellen auf den heißen Wasserkanälen','Рёбра стоят прямо на горячих каналах.'],
+['geringere Systemwärmeverluste, oft weniger Energie als Fußbodenheizung','Меньше потерь, часто экономнее тёплого пола.']]]],
+q:['Warum braucht man bei einer Wärmepumpe größere Heizkörper?','Die Vorlauftemperatur ist niedrig, z. B. 55/45 °C. Dann gibt ein Heizkörper nur etwa die Hälfte seiner Leistung ab. Deshalb muss er größer sein oder mehr Platten haben.','Вода холоднее, батарея отдаёт примерно вдвое меньше, значит, нужна больше.']}];
+const MK='<defs><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--bad)"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker></defs>';
+function svgw(s,floor){return '<svg viewBox="0 0 320 140" aria-hidden="true">'+MK+s+(floor===false?'':'<line class="fl" x1="0" y1="133" x2="320" y2="133"/>')+'</svg>'}
+const SK={
+basis(){let s='<rect class="o" x="26" y="44" width="30" height="76" rx="3"/>';
+for(const y of [62,82,102])s+='<path class="ar" d="M64 '+y+' H150" marker-end="url(#mr)"/>';
+s+='<path class="ab" d="M41 38 C41 10 300 6 300 60 C300 118 90 128 60 124" marker-end="url(#mb)"/>';
+s+='<text x="160" y="87">Strahlung</text><text x="200" y="30">Konvektion</text>';return svgw(s)},
+flach(){let s='<rect class="o" x="40" y="42" width="240" height="72" rx="3"/>';for(let x=48;x<=272;x+=8)s+='<line class="t" x1="'+x+'" y1="47" x2="'+x+'" y2="109"/>';s+='<rect class="o" x="266" y="32" width="9" height="10"/>';return svgw(s)},
+roehren(){let s='<rect class="o" x="54" y="36" width="212" height="6"/><rect class="o" x="54" y="108" width="212" height="6"/>';for(let i=0;i<13;i++)s+='<rect class="o" x="'+(57+i*16)+'" y="28" width="11" height="94" rx="5.5"/>';return svgw(s)},
+bank(){let s='<rect class="win" x="30" y="4" width="260" height="129"/><line class="t" x1="160" y1="4" x2="160" y2="133"/>';for(const x of [80,158,236])s+='<rect class="o" x="'+x+'" y="112" width="6" height="21"/>';for(const y of [90,99,108])s+='<line class="tb2" x1="52" y1="'+y+'" x2="268" y2="'+y+'"/><line class="ti" x1="52" y1="'+y+'" x2="268" y2="'+y+'"/>';return svgw(s)},
+handtuch(){let s='';for(let y=14;y<=110;y+=10)s+='<rect class="o" x="112" y="'+y+'" width="96" height="5" rx="2.5"/>';s+='<rect class="o" x="108" y="6" width="9" height="114" rx="4.5"/><rect class="o" x="203" y="6" width="9" height="114" rx="4.5"/><rect class="tw" x="138" y="52" width="44" height="46" rx="2"/>';return svgw(s)},
+stahl(){let s='';for(let i=0;i<12;i++){const x=62+i*17;s+='<rect class="o" x="'+x+'" y="30" width="15" height="90" rx="2"/><line class="t" x1="'+(x+5)+'" y1="38" x2="'+(x+5)+'" y2="112"/><line class="t" x1="'+(x+10)+'" y1="38" x2="'+(x+10)+'" y2="112"/>'}return svgw(s)},
+guss(){let s='<rect class="o" x="70" y="108" width="7" height="25"/><rect class="o" x="243" y="108" width="7" height="25"/>';for(let i=0;i<11;i++){const x=66+i*17;s+='<path class="o" d="M'+x+' 36q8-9 16 0v28q-4 6 0 12v28q-8 9-16 0v-28q4-6 0-12z"/>'}return svgw(s)},
+konv(){let s='<rect class="win" x="60" y="4" width="200" height="92"/><rect x="0" y="96" width="320" height="44" fill="var(--line)"/><rect class="o" x="70" y="96" width="180" height="40"/>';for(let x=74;x<=246;x+=6)s+='<line class="t" x1="'+x+'" y1="96" x2="'+x+'" y2="101"/>';s+='<line class="tb2" x1="96" y1="122" x2="224" y2="122"/>';for(let x=100;x<=220;x+=5)s+='<line class="t" x1="'+x+'" y1="112" x2="'+x+'" y2="132"/>';for(const x of [110,160,210])s+='<path class="ar" d="M'+x+' 92C'+(x-6)+' 70 '+(x+6)+' 50 '+x+' 24" marker-end="url(#mr)"/>';return svgw(s,false)},
+nt(){let s='<rect class="o" x="34" y="44" width="150" height="70" rx="3"/>';for(let x=42;x<=176;x+=8)s+='<line class="t" x1="'+x+'" y1="49" x2="'+x+'" y2="109"/>';s+='<line class="ar" x1="184" y1="58" x2="232" y2="58"/><line class="ab" x1="184" y1="102" x2="232" y2="102"/><rect class="o" x="232" y="48" width="70" height="72" rx="6"/><circle class="o" cx="267" cy="84" r="18"/><text x="256" y="40">WP</text><text x="70" y="32">55/45 °C</text>';return svgw(s)}};
+let ai=0,aShow=false;
+function arte(){
+const a=ARTEN[ai];
+$('apills').innerHTML=ARTEN.map((x,i)=>'<button type="button" data-a="'+i+'" aria-pressed="'+(i===ai)+'">'+x.p+'</button>').join('');
+let h='<div class="ah"><h2 lang="de">'+a.de+'</h2>'+(a.tab?'<span class="tb">Tab. '+a.tab+'</span>':'')+'</div><p class="aru">'+a.ru+'</p><div class="hkfig">'+SK[a.sk]()+'</div>';
+for(const [t,items] of a.parts){const c=t.startsWith('Плюсы')?' plus':t.startsWith('Минусы')?' minus':'';
+h+='<div class="sec'+c+'"><h3>'+t+'</h3><ul>'+items.map(([d,r])=>'<li><span class="d" lang="de">'+d+'</span>'+(r?'<span class="r">'+r+'</span>':'')+'</li>').join('')+'</ul></div>'}
+h+='<div class="pq"><p class="cnt">Так могут спросить на экзамене</p><p class="qd" lang="de">'+a.q[0]+'</p>'+(aShow?'<p lang="de">'+a.q[1]+'</p><p class="r">'+a.q[2]+'</p>':'<button class="btn ghost" type="button" id="ashow">Сначала ответь сам, потом смотри</button>')+'</div>';
+h+='<div class="acts">'+(ai>0?'<button class="btn ghost" type="button" id="aprev">← Назад</button>':'')+(ai<ARTEN.length-1?'<button class="btn" type="button" id="anext">Дальше: '+ARTEN[ai+1].p+' →</button>':'')+'</div>';
+$('acard').innerHTML=h}
+function aGo(i){ai=i;aShow=false;arte();const t=$('va').getBoundingClientRect().top+scrollY-8;if(scrollY>t)scrollTo({top:t})}
+
+function view(v){for(const k of ['t','q','a','k','v']){$('v'+k).hidden=k!==v;$('tab-'+k).setAttribute('aria-selected',String(k===v))}if(v!=='v'){const vd=$('vid');if(vd)vd.pause()}if(v==='t')draw();if(v==='k')card();if(v==='q')quiz();if(v==='a')arte()}
 
 document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;
@@ -323,6 +530,11 @@ if(b.id==='tab-t')return view('t');
 if(b.id==='tab-k')return view('k');
 if(b.id==='tab-v')return view('v');
 if(b.id==='tab-q')return view('q');
+if(b.id==='tab-a')return view('a');
+if(b.dataset.a!=null)return aGo(+b.dataset.a);
+if(b.id==='ashow'){aShow=true;return arte()}
+if(b.id==='aprev')return aGo(ai-1);
+if(b.id==='anext')return aGo(ai+1);
 if(b.dataset.q!=null){const q=QUIZ[qOrder[qi]];if(qSolved)return;if(b.dataset.q===q.a){qSolved=true;if(qTried.length)qMiss.push(qOrder[qi]);else qFirst++}else if(!qTried.includes(b.dataset.q))qTried.push(b.dataset.q);return quiz()}
 if(b.id==='qnext'){qi++;return qNew()}
 if(b.id==='qagain')return qStart();
